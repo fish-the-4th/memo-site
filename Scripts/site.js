@@ -48,6 +48,47 @@ if (menu && nav) {
   });
 }
 
+const faq = document.querySelector("#faq-root");
+
+if (faq) {
+  const say = (text) => {
+    const line = document.createElement("p");
+    line.textContent = text;
+    faq.replaceChildren(line);
+  };
+  fetch("Data/faq.json", { cache: "no-cache" })
+    .then((reply) => {
+      if (!reply.ok) throw new Error(String(reply.status));
+      return reply.json();
+    })
+    .then((groups) => {
+      const parts = [];
+      for (const group of Array.isArray(groups) ? groups : []) {
+        const items = (Array.isArray(group.items) ? group.items : []).filter((item) => item && item.q);
+        if (!items.length) continue;
+        if (groups.length > 1 && group.title) {
+          const title = document.createElement("h3");
+          title.textContent = group.title;
+          parts.push(title);
+        }
+        for (const item of items) {
+          const box = document.createElement("details");
+          const question = document.createElement("summary");
+          const answer = document.createElement("p");
+          question.textContent = item.q;
+          answer.textContent = item.a || "";
+          box.append(question, answer);
+          parts.push(box);
+        }
+      }
+      if (!parts.length) return say("No questions yet.");
+      faq.replaceChildren(...parts);
+      const first = faq.querySelector("details");
+      first.open = true;
+    })
+    .catch(() => say("The questions could not be loaded right now. Try again in a minute."));
+}
+
 const brief = document.querySelector("[data-brief]");
 
 if (brief) {
