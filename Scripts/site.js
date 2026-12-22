@@ -1,6 +1,25 @@
 const STATUS = "soon";
 const CLIENT_ID = "";
 const SUPPORT_LINK = "";
+const MENUS = [
+  ["Resources", [
+    ["About", "about.html"],
+    ["Status", "status.html"],
+    ["Changelog", "changelog.html"],
+    ["Staff Team", "staff.html"],
+    ["Tools", "tools.html"],
+    ["Features", "features.html"]
+  ]],
+  ["Docs", [
+    ["Documentation", "docs.html"],
+    ["Setup", "setup.html"]
+  ]],
+  ["Policies", [
+    ["Terms of Service", "terms.html"],
+    ["Privacy Policy", "privacy.html"],
+    ["Acceptable Use", "acceptable-use.html"]
+  ]]
+];
 
 document.documentElement.classList.add("js");
 
@@ -31,17 +50,89 @@ const menu = document.querySelector(".menu");
 const nav = document.querySelector(".nav");
 
 if (menu && nav) {
+  const here = location.pathname.split("/").pop().replace(/\.html$/, "");
+  const papers = ["", " is-pink", " is-white"];
+  const drops = [];
+  const setDrop = (drop, open) => {
+    drop.classList.toggle("open", open);
+    drop.firstElementChild.setAttribute("aria-expanded", String(open));
+  };
+  const closeDrops = (keep) => {
+    for (const drop of drops) {
+      if (drop !== keep) setDrop(drop, false);
+    }
+  };
+  const onPhone = () => getComputedStyle(menu).display !== "none";
+
+  MENUS.forEach(([name, links], index) => {
+    const drop = document.createElement("div");
+    const key = document.createElement("button");
+    const list = document.createElement("ul");
+    drop.className = "drop";
+    key.className = "drop-key";
+    key.type = "button";
+    key.textContent = name;
+    key.setAttribute("aria-expanded", "false");
+    key.setAttribute("aria-controls", "drop-" + index);
+    list.className = "drop-list note" + papers[index % papers.length];
+    list.id = "drop-" + index;
+    for (const [label, address] of links) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = address;
+      link.textContent = label;
+      if (address.replace(/\.html$/, "") === here) link.setAttribute("aria-current", "page");
+      item.append(link);
+      list.append(item);
+    }
+    drop.append(key, list);
+    drops.push(drop);
+    nav.append(drop);
+
+    let mouse = false;
+    let timer = 0;
+    drop.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || onPhone()) return;
+      mouse = true;
+      clearTimeout(timer);
+      closeDrops(drop);
+      setDrop(drop, true);
+    });
+    drop.addEventListener("pointerleave", () => {
+      if (!mouse) return;
+      mouse = false;
+      timer = setTimeout(() => setDrop(drop, false), 160);
+    });
+    drop.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !drop.contains(event.relatedTarget) && !onPhone()) setDrop(drop, false);
+    });
+    key.addEventListener("click", (event) => {
+      const open = mouse && event.detail > 0 ? true : !drop.classList.contains("open");
+      closeDrops(drop);
+      setDrop(drop, open);
+    });
+  });
+
   const setMenu = (open) => {
     nav.classList.toggle("open", open);
     menu.setAttribute("aria-expanded", String(open));
     menu.textContent = open ? "Close" : "Menu";
+    if (!open) closeDrops();
   };
   menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
   });
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target)) closeDrops();
+  });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("open")) {
+    if (event.key !== "Escape") return;
+    const drop = drops.find((one) => one.classList.contains("open"));
+    if (drop) {
+      setDrop(drop, false);
+      drop.firstElementChild.focus();
+    } else if (nav.classList.contains("open")) {
       setMenu(false);
       menu.focus();
     }
