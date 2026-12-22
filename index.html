@@ -23,15 +23,11 @@
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="index.html">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFE45C" d="M4 13 90 4l8 66-21 26-64 0z"/><path fill="#D9BC20" d="m98 70-23 3 2 23z"/><path fill="none" stroke="#222222" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="m29 53 18 16 25-42"/></svg>
+      <span class="peek" aria-hidden="true"><span class="word">Hi :)</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFE45C" d="M4 13 90 4l8 66-21 26-64 0z"/><path fill="#D9BC20" d="m98 70-23 3 2 23z"/><path fill="none" stroke="#222222" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="m29 53 18 16 25-42"/></svg></span>
       Memo
     </a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#questions">Questions</a>
-    </nav>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
     <span class="button" data-add>Coming soon</span>
   </div>
 </header>
@@ -65,60 +61,6 @@
               <div class="embed">
                 <b>Pack football kit</b>
                 <span class="dim">Repeats every Monday at 7:30 AM</span>
-              </div>
-              <div class="keys"><span class="key go">Done</span><span class="key">Snooze 10m</span><span class="key">Snooze 1h</span><span class="key">Tomorrow</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="head">
-      <h2>Turn any message into a reminder</h2>
-      <p class="lead">Someone sent a date in chat and you don`t want to forgot it? Save it with Memo and Memo will DM you  you at the time you pick, with a link right back to it.</p>
-    </div>
-    <div class="flow">
-      <div class="chat" role="img" aria-label="A server chat where bins says the project is due Friday. The right-click menu is open on the message, with Apps and then Remind me selected">
-        <div class="chat-top"><span class="hash">#</span>group-project</div>
-        <div class="chat-body">
-          <div class="msg picked">
-            <span class="face b">B</span>
-            <div>
-              <div class="who">Blake <small>Wednesday at 5:42 PM</small></div>
-              The tournament is at 8:30 PM, remember to show up this time.
-            </div>
-          </div>
-          <div class="menus">
-            <ul>
-              <li>Reply</li>
-              <li>Forward</li>
-              <li>Copy Text</li>
-              <li class="on">Apps <i>&rsaquo;</i></li>
-            </ul>
-            <ul>
-              <li class="on"><img src="Images/icon.png" alt="" width="20" height="20">Remind me</li>
-              <li><img src="Images/icon.png" alt="" width="20" height="20">Add to to-do</li>
-              <li><img src="Images/icon.png" alt="" width="20" height="20">Save as note</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="chat" role="img" aria-label="The reminder from Memo in a direct message on Thursday at 6 PM, quoting the message from bins with a link back to it">
-        <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
-        <div class="chat-body">
-          <div class="msg">
-            <img src="Images/icon.png" alt="" width="40" height="40">
-            <div>
-              <div class="who">Memo <span class="tag">APP</span> <small>Wednesday at 8:00 PM</small></div>
-              <div class="embed is-pink">
-                <b>You asked to be reminded</b>
-                <div class="quote">project is due friday, don't forget the poster</div>
-                <span class="dim">From bins in #group-project</span><br>
-                <span class="jump">Go to message</span>
               </div>
               <div class="keys"><span class="key go">Done</span><span class="key">Snooze 10m</span><span class="key">Snooze 1h</span><span class="key">Tomorrow</span></div>
             </div>
@@ -186,6 +128,60 @@
           <div class="keys"><span class="key">Change time</span></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <h2>Turn any message into a reminder</h2>
+      <p class="lead">Someone sent a date in chat and you don`t want to forgot it? Save it with Memo and Memo will DM you  you at the time you pick, with a link right back to it.</p>
+    </div>
+    <div class="flow">
+      <div class="chat" role="img" aria-label="A server chat where bins says the project is due Friday. The right-click menu is open on the message, with Apps and then Remind me selected">
+        <div class="chat-top"><span class="hash">#</span>group-project</div>
+        <div class="chat-body">
+          <div class="msg picked">
+            <span class="face b">B</span>
+            <div>
+              <div class="who">Blake <small>Wednesday at 5:42 PM</small></div>
+              The tournament is at 8:30 PM, remember to show up this time.
+            </div>
+          </div>
+          <div class="menus">
+            <ul>
+              <li>Reply</li>
+              <li>Forward</li>
+              <li>Copy Text</li>
+              <li class="on">Apps <i>&rsaquo;</i></li>
+            </ul>
+            <ul>
+              <li class="on"><img src="Images/icon.png" alt="" width="20" height="20">Remind me</li>
+              <li><img src="Images/icon.png" alt="" width="20" height="20">Add to to-do</li>
+              <li><img src="Images/icon.png" alt="" width="20" height="20">Save as note</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="chat" role="img" aria-label="The reminder from Memo in a direct message on Thursday at 6 PM, quoting the message from bins with a link back to it">
+        <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
+        <div class="chat-body">
+          <div class="msg">
+            <img src="Images/icon.png" alt="" width="40" height="40">
+            <div>
+              <div class="who">Memo <span class="tag">APP</span> <small>Wednesday at 8:00 PM</small></div>
+              <div class="embed is-pink">
+                <b>You asked to be reminded</b>
+                <div class="quote">project is due friday, don't forget the poster</div>
+                <span class="dim">From bins in #group-project</span><br>
+                <span class="jump">Go to message</span>
+              </div>
+              <div class="keys"><span class="key go">Done</span><span class="key">Snooze 10m</span><span class="key">Snooze 1h</span><span class="key">Tomorrow</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -318,7 +314,7 @@
       <p class="lead">Why wouldn't you? Big days are a lot easier when they're made small.</p>
       <span class="button" data-add>Coming soon</span>
     </div>
-    <svg viewBox="0 0 700 716" aria-hidden="true"><path fill="#FFE45C" d="M0 67 638 0l50 474-148 182L67 706z"/><path fill="#D9BC20" d="m688 474-165 17 17 165z"/><path fill="none" stroke="#222222" stroke-width="68" stroke-linecap="round" stroke-linejoin="round" d="m192 370 128 113 177-285"/></svg>
+    <button class="plea" type="button" aria-label="Please?"><span class="word">Please?</span><svg viewBox="0 0 700 716" aria-hidden="true"><path fill="#FFE45C" d="M0 67 638 0l50 474-148 182L67 706z"/><path fill="#D9BC20" d="m688 474-165 17 17 165z"/><path fill="none" stroke="#222222" stroke-width="68" stroke-linecap="round" stroke-linejoin="round" d="m192 370 128 113 177-285"/></svg></button>
   </div>
 </section>
 
