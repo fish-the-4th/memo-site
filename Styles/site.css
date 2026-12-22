@@ -1093,6 +1093,65 @@ a.button.line:hover {
   background: var(--pink);
 }
 
+.paper h3 {
+  margin-top: 28px;
+  font: 800 20px/1.3 var(--text);
+}
+
+.paper .contents {
+  margin-top: 28px;
+  padding: 24px 28px 26px;
+  background: var(--sky-pale);
+}
+
+.paper .contents h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.contents ol {
+  columns: 2;
+  gap: 32px;
+  margin: 10px 0 0;
+  padding-left: 30px;
+}
+
+.paper .contents li {
+  margin: 0;
+  padding: 0 0 0 4px;
+  break-inside: avoid;
+}
+
+.paper .contents li::before {
+  content: none;
+}
+
+.contents a {
+  display: inline-block;
+  padding: 7px 0;
+}
+
+.facts {
+  margin-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 200px;
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+.facts.two div {
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+
+.facts dt {
+  font-weight: 800;
+}
+
 .paper .notice {
   --fold: 30px;
   margin-top: 28px;
@@ -1400,6 +1459,27 @@ a.button.line:hover {
 
   .paper {
     padding: 44px 0 72px;
+  }
+
+  .paper .contents {
+    padding: 20px 20px 22px;
+  }
+
+  .contents ol {
+    columns: 1;
+  }
+
+  .contents a {
+    padding: 9px 0;
+  }
+
+  .facts div,
+  .facts.two div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts dd + dd {
+    font-weight: 700;
   }
 }
 
