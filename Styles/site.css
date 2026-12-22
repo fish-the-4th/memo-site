@@ -325,30 +325,68 @@ a.button.line:hover {
   height: 190px;
 }
 
-.wordmark .note {
-  --fold: 38px;
-  display: grid;
+.peel {
+  --rise: 54px;
+  position: relative;
   flex: 0 0 142px;
-  place-items: center;
   height: 142px;
-  font: 400 98px/1 var(--hand);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
 }
 
-.wordmark .note:nth-child(1) {
+.peel .note {
+  --fold: 38px;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 400 98px/1 var(--hand);
+  transition: translate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.word {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  font: 400 31px/1.1 var(--hand);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+
+.peel:hover,
+.peel:focus {
+  z-index: 2;
+}
+
+.peel:hover .note,
+.peel:focus .note {
+  translate: 0 calc(var(--rise) * -1);
+}
+
+.peel:hover .word,
+.peel:focus .word {
+  opacity: 1;
+}
+
+.peel:nth-child(1) {
   rotate: -6deg;
 }
 
-.wordmark .note:nth-child(2) {
+.peel:nth-child(2) {
   rotate: 5deg;
   translate: 0 34px;
 }
 
-.wordmark .note:nth-child(3) {
+.peel:nth-child(3) {
   rotate: -3deg;
   translate: 0 2px;
 }
 
-.wordmark .note:nth-child(4) {
+.peel:nth-child(4) {
   rotate: 8deg;
   translate: 0 38px;
 }
@@ -775,6 +813,14 @@ a.button.line:hover {
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
 }
 
+#faq-root {
+  min-height: 370px;
+}
+
+#faq-root h3 {
+  margin: 32px 0 14px;
+}
+
 .asks details {
   border-bottom: 2px solid var(--ink);
 }
@@ -825,12 +871,21 @@ a.button.line:hover {
   padding: 0 40px 24px 0;
 }
 
-.close {
-  min-height: min(72svh, 620px);
+.section.close {
+  min-height: 0;
+  padding: 52px 0;
+}
+
+.close h2 {
+  font-size: clamp(34px, 3.4vw, 46px);
+}
+
+.close .lead {
+  margin-top: 10px;
 }
 
 .close .button {
-  margin-top: 34px;
+  margin-top: 22px;
 }
 
 .close .split {
@@ -839,7 +894,7 @@ a.button.line:hover {
 
 .close svg {
   display: block;
-  width: min(340px, 100%);
+  width: min(180px, 100%);
   margin-inline: auto 0;
 }
 
@@ -947,23 +1002,23 @@ a.button.line:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wordmark .note {
+  .peel .note {
     animation: stick 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
   }
 
-  .wordmark .note:nth-child(1) {
+  .peel:nth-child(1) .note {
     animation-delay: 0.1s;
   }
 
-  .wordmark .note:nth-child(2) {
+  .peel:nth-child(2) .note {
     animation-delay: 0.24s;
   }
 
-  .wordmark .note:nth-child(3) {
+  .peel:nth-child(3) .note {
     animation-delay: 0.38s;
   }
 
-  .wordmark .note:nth-child(4) {
+  .peel:nth-child(4) .note {
     animation-delay: 0.52s;
   }
 }
@@ -1122,18 +1177,27 @@ a.button.line:hover {
     height: 27vw;
   }
 
-  .wordmark .note {
-    --fold: 5.6vw;
+  .peel {
+    --rise: 8.4vw;
     flex-basis: 21vw;
     height: 21vw;
+  }
+
+  .peel .note {
+    --fold: 5.6vw;
     font-size: 14.5vw;
   }
 
-  .wordmark .note:nth-child(2) {
+  .word {
+    bottom: 1vw;
+    font-size: 5.2vw;
+  }
+
+  .peel:nth-child(2) {
     translate: 0 5vw;
   }
 
-  .wordmark .note:nth-child(4) {
+  .peel:nth-child(4) {
     translate: 0 5.6vw;
   }
 
@@ -1168,8 +1232,7 @@ a.button.line:hover {
   }
 
   .close svg {
-    width: 190px;
-    margin-inline: 0;
+    display: none;
   }
 
   .foot .wrap {
