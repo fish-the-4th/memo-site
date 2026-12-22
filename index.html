@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Memo: a personal assistant for Discord</title>
-<meta name="description" content="Memo keeps your reminders, to-do lists and notes in one place on Discord, and sends you a brief each morning. Free to use.">
+<title>Memo - Your personal Discord bot</title>
+<meta name="description" content="Memo handles your reminders, to-do lists, notes and daily brief, all inside Discord. Free to use.">
 <meta name="theme-color" content="#7FD8F0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Memo">
-<meta property="og:title" content="Memo: a personal assistant for Discord">
-<meta property="og:description" content="Reminders, to-do lists, notes and a daily brief for your Discord account.">
+<meta property="og:title" content="Memo - Your personal Discord bot">
+<meta property="og:description" content="Reminders, to-do lists, notes and a daily brief, all inside Discord.">
 <link rel="icon" type="image/png" href="Images/icon.png">
 <link rel="apple-touch-icon" href="Images/icon.png">
 <link rel="stylesheet" href="Styles/site.css">
@@ -41,19 +41,19 @@
 <section class="section hero sky">
   <div class="wrap split">
     <div>
-      <h1>A personal assistant for your Discord account</h1>
-      <p class="lead">Memo keeps your reminders, to-do lists and notes in one place, and sends you a brief each morning. Free to use.</p>
+      <h1>Memo, your personal Discord bot</h1>
+      <p class="lead">Memo remembers everything for you. What is the point of 5 different apps for reminders, to-dos and notes when you're already on Discord? One bot, free to use.</p>
       <div class="actions">
         <span class="button" data-add>Coming soon</span>
         <a class="button line" href="#features">See the features</a>
       </div>
     </div>
     <div>
-      <div class="wordmark" role="img" aria-label="Memo, written across four sticky notes">
-        <div class="note"><span>M</span></div>
-        <div class="note is-pink"><span>e</span></div>
-        <div class="note is-white"><span>m</span></div>
-        <div class="note"><span>o</span></div>
+      <div class="wordmark" role="group" aria-label="Memo: Make Every Moment Organized">
+        <button class="peel" type="button" aria-label="M is for Make"><span class="word">Make</span><span class="note"><span>M</span></span></button>
+        <button class="peel" type="button" aria-label="E is for Every"><span class="word">Every</span><span class="note is-pink"><span>e</span></span></button>
+        <button class="peel" type="button" aria-label="M is for Moment"><span class="word">Moment</span><span class="note is-white"><span>m</span></span></button>
+        <button class="peel" type="button" aria-label="O is for Organized"><span class="word">Organized</span><span class="note"><span>o</span></span></button>
       </div>
       <p class="tagline">Big days, made small.</p>
       <div class="chat" role="img" aria-label="A direct message from Memo: Pack football kit, with buttons for Done, Snooze 10m, Snooze 1h and Tomorrow">
@@ -79,7 +79,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Turn any message into a reminder</h2>
-      <p class="lead">Right-click a message, or press and hold on a phone. Choose Apps, then Remind me, and pick a time. Memo sends you a DM with a link back to the message.</p>
+      <p class="lead">Someone dropped a date in chat and you know you'll forget it? Right-click the message (press and hold on a phone), choose Apps, then Remind me. Memo DMs you at the time you pick, with a link right back to it.</p>
     </div>
     <div class="flow">
       <div class="chat" role="img" aria-label="A server chat where bins says the project is due Friday. The right-click menu is open on the message, with Apps and then Remind me selected">
@@ -132,13 +132,14 @@
 <section class="section pale" id="features">
   <div class="wrap">
     <div class="head">
-      <h2>Reminders, to-dos, notes and a daily brief</h2>
+      <h2>What does Memo include?</h2>
+      <p class="lead">Every feature in one place.</p>
     </div>
     <div class="notes">
       <article class="note">
         <div>
           <h3>Reminders</h3>
-          <p>Type &ldquo;tomorrow 5pm&rdquo;, or make it repeat every weekday. Snooze it or mark it done from the DM.</p>
+          <p>Type &ldquo;tomorrow 5pm&rdquo; and you're done. Make it repeat, snooze it, or mark it done right from the DM.</p>
         </div>
         <div class="mini" role="img" aria-label="Memo confirming a reminder for tomorrow at 5 PM">
           <b>Reminder set</b>
@@ -150,7 +151,7 @@
       <article class="note is-pink">
         <div>
           <h3>To-do lists</h3>
-          <p>Add due dates, sort tasks into lists and tick them off with a button.</p>
+          <p>Stop keeping it all in your head. Add due dates, sort tasks into lists and tick them off with a button.</p>
         </div>
         <div class="mini" role="img" aria-label="A to-do list called School with one task ticked off and two left">
           <b>School</b>
@@ -164,7 +165,7 @@
       <article class="note is-sky">
         <div>
           <h3>Notes</h3>
-          <p>Save a thought or a message, pin it and search for it later.</p>
+          <p>Save a thought or a message before it gets buried in chat. Pin it, or search for it later.</p>
         </div>
         <div class="mini" role="img" aria-label="A note search for gift that finds a pinned note called Gift ideas">
           <span class="dim">1 note found for &ldquo;gift&rdquo;</span>
@@ -176,7 +177,7 @@
       <article class="note is-white">
         <div>
           <h3>Daily brief</h3>
-          <p>See what is due today, at the time you choose.</p>
+          <p>Wake up already knowing what's due today, at the time you choose.</p>
         </div>
         <div class="mini" role="img" aria-label="Daily brief settings: weekdays at 7:15 AM, empty days skipped">
           <b>Daily brief is on</b>
@@ -193,8 +194,8 @@
   <div class="wrap split">
     <div>
       <h2>Your day in one message</h2>
-      <p class="lead">Pick a time and Memo sends the tasks and reminders for that day. It skips days with nothing on them.</p>
-      <p class="lead">Try it here: tick something off.</p>
+      <p class="lead">Why check three different lists when one message does it all? Pick a time and Memo sends you everything for that day. Nothing on? It won't bother you.</p>
+      <p class="lead">Go on, try it. Tick something off.</p>
     </div>
     <div class="chat brief" data-brief>
       <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
@@ -225,7 +226,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Use Memo in servers, DMs and group chats</h2>
-      <p class="lead">You add Memo to your account, so no server owner has to install it. Replies in chats are only visible to you.</p>
+      <p class="lead">Memo goes where you go. You add it to your own account, so there's no begging a server owner to install it. And don't worry, its replies in chats are only visible to you.</p>
     </div>
     <div class="places">
       <div class="chat" role="img" aria-label="Memo showing a to-do list in a server channel, marked only you can see this">
@@ -281,6 +282,7 @@
   <div class="wrap">
     <div class="head">
       <h2>What Memo saves, and what it can't see</h2>
+      <p class="lead">Here at Memo we are fully transparent about what gets stored.</p>
     </div>
     <div class="note is-white sheet">
       <div>
@@ -289,11 +291,11 @@
       </div>
       <div>
         <h3>Not seen</h3>
-        <p>Your chats. Memo only gets a message when you pick it from the right-click menu.</p>
+        <p>Your chats. Memo can't read them, it only gets a message when you pick it from the right-click menu.</p>
       </div>
       <div>
         <h3>Your call</h3>
-        <p>Download everything Memo has about you, or delete it all, with the /data command.</p>
+        <p>Want a copy, or want it all gone? The /data command downloads or deletes everything Memo has about you.</p>
       </div>
     </div>
     <p class="after"><a href="privacy.html">Read the privacy policy</a></p>
@@ -303,27 +305,8 @@
 <section class="section" id="questions">
   <div class="wrap split asks">
     <h2>Questions about Memo</h2>
-    <div>
-      <details open>
-        <summary>Is Memo free?</summary>
-        <p>Yes. There are limits, such as 50 active reminders and 100 notes.</p>
-      </details>
-      <details>
-        <summary>Can people in my server see my notes?</summary>
-        <p>No. Outside your own DM with Memo, replies are only visible to you.</p>
-      </details>
-      <details>
-        <summary>Does Memo read my messages?</summary>
-        <p>No. It only gets a message when you choose it from the right-click menu.</p>
-      </details>
-      <details>
-        <summary>Why does Memo ask for my time zone?</summary>
-        <p>Discord doesn't share it, and Memo needs it to send reminders at the right time.</p>
-      </details>
-      <details>
-        <summary>How do I remove Memo?</summary>
-        <p>Use /data to delete what it saved. Then open User Settings in Discord, go to Authorized Apps and remove Memo.</p>
-      </details>
+    <div id="faq-root" aria-live="polite">
+      <noscript><p>Turn on JavaScript to see the questions.</p></noscript>
     </div>
   </div>
 </section>
@@ -331,7 +314,8 @@
 <section class="section pink close">
   <div class="wrap split">
     <div>
-      <h2>Add Memo to your Discord account</h2>
+      <h2>Ready to add Memo?</h2>
+      <p class="lead">Why wouldn't you? Big days are a lot easier when they're made small.</p>
       <span class="button" data-add>Coming soon</span>
     </div>
     <svg viewBox="0 0 700 716" aria-hidden="true"><path fill="#FFE45C" d="M0 67 638 0l50 474-148 182L67 706z"/><path fill="#D9BC20" d="m688 474-165 17 17 165z"/><path fill="none" stroke="#222222" stroke-width="68" stroke-linecap="round" stroke-linejoin="round" d="m192 370 128 113 177-285"/></svg>
@@ -352,7 +336,7 @@
       <li><a href="terms.html">Terms</a></li>
     </ul>
     <p>Made by Fish The 4th</p>
-    <p>Memo is not made by or connected to Discord.</p>
+    <p>Memo is an independent project and is not affiliated with Discord Inc.</p>
   </div>
 </footer>
 </body>
