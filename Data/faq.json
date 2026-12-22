@@ -12,11 +12,11 @@
       },
       {
         "q": "Does Memo read my messages?",
-        "a": "No, Memo does not read your messages; Memo will only read messages used in the propose of a command."
+        "a": "No, Memo does not read your messages; Memo will only read messages used for the purpose of a command."
       },
       {
         "q": "What does \"MEMO\" stand for?",
-        "a": "Make Every Day Organized."
+        "a": "Make Every Moment Organized."
       },
       {
         "q": "Is Memo your only bot?",
