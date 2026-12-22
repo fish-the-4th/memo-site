@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Privacy policy: Memo</title>
+<title>Privacy Policy: Memo</title>
 <meta name="description" content="What Memo saves about you, how long it is kept, and how to download or delete it.">
 <meta name="theme-color" content="#7FD8F0">
 <link rel="icon" type="image/png" href="Images/icon.png">
@@ -30,59 +30,143 @@
 
 <main id="main" class="wrap">
 <div class="paper">
-  <h1>Privacy policy</h1>
-  <p>Last updated 21 December 2026</p>
+  <h1>Privacy Policy</h1>
+  <p class="dates"><b>Effective:</b> the day Memo launches<br><b>Last updated:</b> December 21, 2026</p>
+  <p>Read this together with our <a href="terms.html">Terms of Service</a> and <a href="acceptable-use.html">Acceptable Use Policy</a>.</p>
 
   <div class="note notice">
     <p>Memo hasn't launched yet. This page describes how it will work, and it will be checked against the finished bot before launch.</p>
   </div>
 
-  <h2>What Memo saves</h2>
+  <nav class="contents" aria-labelledby="contents">
+    <h2 id="contents">Contents</h2>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#information-we-collect">Information we collect</a></li>
+      <li><a href="#information-we-do-not-collect">Information we do not collect</a></li>
+      <li><a href="#messages-from-other-people">Messages from other people</a></li>
+      <li><a href="#how-we-use-information">How we use information</a></li>
+      <li><a href="#how-information-is-shared">How information is shared</a></li>
+      <li><a href="#who-can-access-information">Who can access information</a></li>
+      <li><a href="#retention-and-deletion">Retention and deletion</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#your-rights-and-choices">Your rights and choices</a></li>
+      <li><a href="#international-transfers">International transfers</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="introduction">1. Introduction</h2>
+  <p>This Privacy Policy explains what Memo ("Memo", "we", "us" or "our") collects, how we use it and how we protect it when you use the Memo Discord bot (the "Bot") and this website (the "Website"), together the "Service".</p>
+  <p>By using the Service, you confirm that you have read this policy. If you do not agree with it, please do not use the Service.</p>
+
+  <h2 id="summary">2. Summary</h2>
   <ul>
-    <li>Your Discord user ID, so Memo knows which things are yours.</li>
-    <li>The reminders, tasks, lists and notes you make, with their dates and times.</li>
-    <li>Messages you choose from the right-click menu, with a link back to them.</li>
-    <li>Your settings: time zone, clock style, and when you want your daily brief.</li>
-    <li>When you last used Memo, so unused accounts can be deleted.</li>
+    <li>Memo saves what you ask it to save: your reminders, tasks, lists, notes and settings.</li>
+    <li>Memo can't read your chats. It only gets a message when you choose it from the right-click menu.</li>
+    <li>The text of your reminders, tasks and notes is encrypted in the database.</li>
+    <li>We do not sell your information, use it for adverts or give it to an AI.</li>
+    <li>The Website has no login, no cookies and no visitor tracking.</li>
+    <li>You can download or delete everything you saved with the /data command.</li>
   </ul>
-  <p>Memo uses these only to do what you asked, such as sending a reminder. They are not sold, used for adverts or given to an AI.</p>
 
-  <h2>What Memo can't see</h2>
-  <p>Memo can't read your chats. It gets a message only when you choose it from the right-click menu.</p>
+  <h2 id="information-we-collect">3. Information we collect</h2>
+  <p>Memo stores only the following, and most of it only when you use the related feature.</p>
+  <dl class="facts">
+    <div><dt>Account</dt><dd>Your Discord user ID, so Memo knows which things are yours.</dd><dd>Kept until you delete your data</dd></div>
+    <div><dt>Settings</dt><dd>Your time zone, clock style, and when you want your daily brief.</dd><dd>Kept until you change them or delete your data</dd></div>
+    <div><dt>Reminders</dt><dd>The text, the date and time, and whether it repeats.</dd><dd>Kept until you delete them</dd></div>
+    <div><dt>To-do lists</dt><dd>Your lists and tasks, their due dates, and whether they are done.</dd><dd>Ticked tasks are deleted after 30 days. The rest is kept until you delete it</dd></div>
+    <div><dt>Notes</dt><dd>The text, the color, and whether it is pinned.</dd><dd>Kept until you delete them</dd></div>
+    <div><dt>Saved messages</dt><dd>If you use the right-click menu on a message: its text, who wrote it, where it was sent and a link back to it.</dd><dd>Kept with the reminder, task or note you made from it</dd></div>
+    <div><dt>Last used</dt><dd>When you last used Memo, so unused accounts can be deleted.</dd><dd>Kept until you delete your data</dd></div>
+    <div><dt>Error log</dt><dd>What went wrong and when. Never the text of your reminders, tasks or notes.</dd><dd>Kept only as long as needed to fix the problem</dd></div>
+    <div><dt>Block list</dt><dd>User ID, reason and date, for people barred from using Memo.</dd><dd>Kept until the block is removed</dd></div>
+  </dl>
+  <p>If you contact us, we keep the conversation for as long as we need to answer you and keep a record of the request.</p>
 
-  <h2>Messages from other people</h2>
-  <p>If you save a message someone else wrote, their words are stored with your notes, tasks or reminders. Only you can see them in Memo. Please don't save something that person would want kept out of it.</p>
-
-  <h2>How it is protected</h2>
-  <p>The text of your reminders, tasks and notes is encrypted in the database. Memo holds the key, because it has to read the text to show it to you. This protects the database file if it is ever copied, but it is not end-to-end encryption.</p>
-  <p>Don't use Memo to store passwords, card numbers or other secrets.</p>
-
-  <h2>Who else is involved</h2>
+  <h2 id="information-we-do-not-collect">4. Information we do not collect</h2>
   <ul>
-    <li>Discord carries every message between you and Memo, under its own privacy policy.</li>
-    <li>A hosting company runs the server Memo and its database are on. Its name will be added here before launch.</li>
+    <li>Your chats. Memo only sees a message when you choose it yourself.</li>
+    <li>Messages you type to Memo in its DMs. It works through commands, menus and buttons, and does not store anything else.</li>
+    <li>Pictures, files or voice.</li>
+    <li>Your email address, passwords or payment details.</li>
+    <li>Your location. Memo only knows the time zone you pick.</li>
   </ul>
 
-  <h2>How long it is kept</h2>
+  <h2 id="messages-from-other-people">5. Messages from other people</h2>
+  <p>If you save a message someone else wrote, their words are stored with your reminder, task or note. Only you can see them in Memo. Please don't save something that person would want kept out of it.</p>
+
+  <h2 id="how-we-use-information">6. How we use information</h2>
+  <p>We use the information above only to:</p>
   <ul>
-    <li>Ticked tasks are deleted after 30 days.</li>
-    <li>Everything else stays until you delete it.</li>
-    <li>If you don't use Memo for 12 months, it sends you a warning and then deletes everything it has about you.</li>
+    <li>run the features you use, such as sending a reminder or your daily brief;</li>
+    <li>keep the Service secure, prevent abuse and enforce our <a href="terms.html">Terms of Service</a> and <a href="acceptable-use.html">Acceptable Use Policy</a>;</li>
+    <li>find and fix errors;</li>
+    <li>follow the law.</li>
+  </ul>
+  <p>Where the law asks for a legal basis, we rely on performance of a contract (running the Service you asked for), our legitimate interests (keeping it secure and working) and legal obligations.</p>
+
+  <h2 id="how-information-is-shared">7. How information is shared</h2>
+  <p>We do not sell, rent or trade your information, and we do not share it with advertisers or data brokers. We share it only with the companies needed to run the Service:</p>
+  <dl class="facts two">
+    <div><dt>Discord</dt><dd>Carries every message between you and Memo, under its own privacy policy.</dd></div>
+    <div><dt>Wispbyte</dt><dd>Hosts the Bot and its database.</dd></div>
+    <div><dt>GitHub</dt><dd>Hosts the Website on GitHub Pages. GitHub records visitors' IP addresses for security.</dd></div>
+  </dl>
+  <p>We may also share information if the law requires it, or to protect the rights or safety of our users, the public or Memo.</p>
+
+  <h2 id="who-can-access-information">8. Who can access information</h2>
+  <ul>
+    <li><b>You</b> can see everything you saved.</li>
+    <li><b>Other people</b> cannot see your data through Memo, and that includes server owners and admins. Outside your DMs with Memo, its replies are only visible to you.</li>
+    <li><b>Memo's developer</b> runs the database and holds the encryption key. We only look at someone's data when it is needed to fix a problem, answer a request or follow the law.</li>
   </ul>
 
-  <h2>Download or delete your data</h2>
-  <p>Use /data in Discord. You can download everything Memo has saved about you, or delete it all. Deleting starts straight away and can't be undone.</p>
-  <p>Removing Memo from your Discord account doesn't delete your data, so use /data first.</p>
+  <h2 id="retention-and-deletion">9. Retention and deletion</h2>
+  <p>How long each thing is kept is listed in <a href="#information-we-collect">section 3</a>. On top of that:</p>
+  <ul>
+    <li>using /data to delete your data removes it straight away and cannot be undone. If you are on the block list, that entry stays;</li>
+    <li>removing Memo from your Discord account does not delete your data, so use /data first;</li>
+    <li>if you do not use Memo for 12 months, it warns you in a DM and then deletes everything it has about you.</li>
+  </ul>
 
-  <h2>This website</h2>
-  <p>This website has no login, no cookies, no adverts and no visitor tracking. It is hosted on GitHub Pages, and GitHub records visitors' IP addresses for security.</p>
+  <h2 id="security">10. Security</h2>
+  <p>We take reasonable steps to protect your information, including:</p>
+  <ul>
+    <li>encrypting the text of your reminders, tasks and notes with AES-256-GCM;</li>
+    <li>checking that you own an item every time it is opened, changed or deleted;</li>
+    <li>keeping secrets such as the encryption key outside the source code.</li>
+  </ul>
+  <p>This protects the database if it is ever copied, but it is not end-to-end encryption. Memo holds the key, because it has to read the text to show it to you. No service is completely secure, so do not use Memo to store passwords, card numbers or other secrets.</p>
+  <p>If you find a security problem, please follow the security section of our <a href="acceptable-use.html">Acceptable Use Policy</a>.</p>
 
-  <h2>Changes to this page</h2>
-  <p>If what Memo saves changes, this page and the date at the top will change too.</p>
+  <h2 id="your-rights-and-choices">11. Your rights and choices</h2>
+  <p>Depending on where you live, you may have the right to see, correct, delete, limit or get a copy of your information, or to object to how it is used. We give these rights to everyone, wherever you live. You can:</p>
+  <ul>
+    <li><b>Download your data</b> with /data.</li>
+    <li><b>Delete your data</b> with /data, all at once, or delete single items yourself.</li>
+    <li><b>Turn off your daily brief</b> at any time.</li>
+    <li><b>Ask us</b> about anything the commands do not cover. We will answer within 30 days, and may ask you to make the request from your Discord account so we know it is you.</li>
+  </ul>
+  <p>You can also complain to your local data protection authority.</p>
 
-  <h2>Contact</h2>
-  <p data-support-off>A support server will open before launch, and its link will be here.</p>
-  <p data-support-on hidden>Ask in the <a data-support href="index.html">Memo support server</a>.</p>
+  <h2 id="international-transfers">12. International transfers</h2>
+  <p>The companies in <a href="#how-information-is-shared">section 7</a> may process information in countries other than your own, including the United States. Where the law requires it, those transfers rely on safeguards provided by those companies.</p>
+
+  <h2 id="children">13. Children</h2>
+  <p>The Service is only for people old enough to use Discord under Discord's Terms of Service and the laws of their country. We do not knowingly collect information from anyone younger than that. If you believe a child has given us information, contact us and we will delete it.</p>
+
+  <h2 id="changes-to-this-policy">14. Changes to this policy</h2>
+  <p>We may update this policy from time to time. When we do, we will change the "Last updated" date above and announce big changes in our changelog or support server. If you keep using the Service after a change takes effect, you accept the updated policy.</p>
+
+  <h2 id="contact">15. Contact</h2>
+  <p>Got a question about your privacy, or a request?</p>
+  <p data-support-off>Our support server opens before launch, and its link will be here.</p>
+  <p data-support-on hidden>You can reach us in the <a data-support href="index.html">Memo support server</a>.</p>
 </div>
 </main>
 
