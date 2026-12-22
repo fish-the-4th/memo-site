@@ -4,23 +4,23 @@
     "items": [
       {
         "q": "Is Memo free?",
-        "a": "Yes, every feature is free. There are limits to keep it fair for everyone, like 50 active reminders and 100 notes."
+        "a": "Yes, every feature is free. Though there are limits to each feature to prevent abuse of the bot."
       },
       {
         "q": "Can people in my server see my notes?",
-        "a": "No. Outside of your own DMs with Memo, its replies are only visible to you."
+        "a": "No, outside of your own DMs with Memo, its replies are only visible to you."
       },
       {
         "q": "Does Memo read my messages?",
-        "a": "No, Memo can't read your chats. It only gets a message when you choose it from the right-click menu."
+        "a": "No, Memo does not read your messages; Memo will only read messages used in the propose of a command."
       },
       {
-        "q": "Why does Memo ask for my time zone?",
-        "a": "Discord doesn't share it with bots. Without it, your 5pm reminder could show up at 3am."
+        "q": "What does \"MEMO\" stand for?",
+        "a": "Make Every Day Organized."
       },
       {
-        "q": "How do I remove Memo?",
-        "a": "Use /data first to delete everything it saved. Then open User Settings in Discord, go to Authorized Apps and remove Memo."
+        "q": "Is Memo your only bot?",
+        "a": "No, Memo started as another project as I have another bot called Nexus for server management."
       }
     ]
   }
