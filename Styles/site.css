@@ -1757,6 +1757,134 @@ button.jump:hover {
   font: 400 16px/1.4 var(--discord);
 }
 
+.ask select {
+  padding-right: 38px;
+  background-image: linear-gradient(to top right, transparent 40%, #B5B7BD 40% 60%, transparent 60%), linear-gradient(to top left, transparent 40%, #B5B7BD 40% 60%, transparent 60%);
+  background-position: right 19px center, right 14px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ask input:hover,
+.ask select:hover,
+.ask textarea:hover {
+  border-color: #6A6B75;
+}
+
+@supports (appearance: base-select) {
+  .pick select,
+  .pick select::picker(select),
+  .ask select,
+  .ask select::picker(select) {
+    appearance: base-select;
+  }
+
+  .pick select,
+  .ask select {
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ask select {
+    padding-right: 14px;
+    background-image: none;
+  }
+
+  .pick select::picker-icon {
+    display: none;
+  }
+
+  .ask select::picker-icon {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: -4px 2px 0 auto;
+    border: solid #B5B7BD;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+
+  .ask select:open {
+    border-color: #7C86F5;
+  }
+
+  .ask select:open::picker-icon {
+    margin-top: 4px;
+    rotate: 225deg;
+  }
+
+  .pick select::picker(select),
+  .ask select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    min-width: 0;
+    max-height: 264px;
+    margin: 6px 0;
+    padding: 6px;
+    border: 1px solid #45464F;
+    border-radius: 10px;
+    background: #28282E;
+    color: #DFE0E2;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.45);
+    font: 400 15px/1.35 var(--discord);
+    color-scheme: dark;
+    scrollbar-width: thin;
+  }
+
+  .pick option,
+  .ask option {
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .pick option + option,
+  .ask option + option {
+    margin-top: 2px;
+  }
+
+  .pick select:open {
+    color: #FFFFFF;
+  }
+
+  .pick:has(select:open)::after {
+    margin-top: 4px;
+    rotate: 225deg;
+  }
+
+  .pick option:hover,
+  .pick option:focus,
+  .ask option:hover,
+  .ask option:focus {
+    outline: 0;
+    background: #3A3B44;
+    color: #FFFFFF;
+  }
+
+  .pick option:checked,
+  .ask option:checked {
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .pick option::checkmark,
+  .ask option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--yellow);
+  }
+}
+
 .ask textarea {
   min-height: 84px;
   resize: vertical;
