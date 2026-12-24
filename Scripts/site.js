@@ -1,6 +1,6 @@
 const STATUS = "soon";
 const CLIENT_ID = "";
-const SUPPORT_LINK = "";
+const SUPPORT_LINK = "https://discord.com/invite/grVrz6TrsY";
 const MENUS = [
   ["Resources", [
     ["About", "about.html"],
@@ -8,11 +8,13 @@ const MENUS = [
     ["Changelog", "changelog.html"],
     ["Staff Team", "staff.html"],
     ["Tools", "tools.html"],
-    ["Features", "features.html"]
+    ["Features", "features.html"],
+    ["Projects", "projects.html"]
   ]],
   ["Docs", [
     ["Documentation", "docs.html"],
-    ["Setup", "setup.html"]
+    ["Setup", "setup.html"],
+    ["Commands", "commands.html"]
   ]],
   ["Policies", [
     ["Terms of Service", "terms.html"],
@@ -34,7 +36,7 @@ if (STATUS === "live" && /^\d{17,20}$/.test(CLIENT_ID)) {
   }
 }
 
-if (SUPPORT_LINK.startsWith("https://discord.gg/")) {
+if (/^https:\/\/discord\.(gg|com\/invite)\//.test(SUPPORT_LINK)) {
   for (const link of document.querySelectorAll("a[data-support]")) {
     link.href = SUPPORT_LINK;
   }
@@ -180,23 +182,25 @@ if (faq) {
     .catch(() => say("The questions could not be loaded right now. Try again in a minute."));
 }
 
+const rich = (tag, text, name) => {
+  const part = document.createElement(tag);
+  if (name) part.className = name;
+  String(text || "").split("`").forEach((piece, index) => {
+    if (index % 2) {
+      const code = document.createElement("code");
+      code.textContent = piece;
+      part.append(code);
+    } else {
+      part.append(piece);
+    }
+  });
+  return part;
+};
+
 const log = document.querySelector("#log-root");
 
 if (log) {
-  const make = (tag, text, name) => {
-    const part = document.createElement(tag);
-    if (name) part.className = name;
-    String(text || "").split("`").forEach((piece, index) => {
-      if (index % 2) {
-        const code = document.createElement("code");
-        code.textContent = piece;
-        part.append(code);
-      } else {
-        part.append(piece);
-      }
-    });
-    return part;
-  };
+  const make = rich;
   fetch("Data/changelog.json", { cache: "no-cache" })
     .then((reply) => {
       if (!reply.ok) throw new Error(String(reply.status));
@@ -325,6 +329,86 @@ if (team) {
     })
     .catch(() => team.replaceChildren(make("p", "The team could not be loaded right now. Try again in a minute.")));
 }
+
+const fill = (name, empty, draw) => {
+  const root = document.querySelector("#" + name + "-root");
+  if (!root) return;
+  fetch("Data/" + name + ".json", { cache: "no-cache" })
+    .then((reply) => {
+      if (!reply.ok) throw new Error(String(reply.status));
+      return reply.json();
+    })
+    .then((list) => {
+      const parts = draw((Array.isArray(list) ? list : []).filter(Boolean)).filter(Boolean);
+      root.replaceChildren(...(parts.length ? parts : [rich("p", empty)]));
+    })
+    .catch(() => root.replaceChildren(rich("p", "This list could not be loaded right now. Try again in a minute.")));
+};
+const named = (list) => (Array.isArray(list) ? list : []).filter((one) => one && typeof one.name === "string" && one.name.trim());
+const box = (name, ...parts) => {
+  const made = document.createElement("div");
+  made.className = name;
+  made.append(...parts.filter(Boolean));
+  return made;
+};
+
+fill("tools", "Nothing is listed here yet.", (groups) => groups.flatMap((group) => {
+  const tools = named(group.tools);
+  if (!tools.length) return [];
+  return [group.title && rich("h2", group.title), ...tools.map((tool) => {
+    const why = tool.why && rich("p", tool.why);
+    if (why) why.prepend(rich("b", "Why Memo uses it:"), " ");
+    const link = /^https:\/\/[^\s"'<>]+$/i.test(tool.link || "") && rich("a", "Visit website", "visit");
+    if (link) {
+      link.href = tool.link;
+      link.setAttribute("aria-label", "Visit the " + tool.name + " website");
+    }
+    return box("card", box("", rich("h3", tool.name), tool.what && rich("p", tool.what), why), link);
+  })];
+}));
+
+fill("projects", "No projects have been announced yet.", (projects) => [
+  ["In Development", "Being worked on right now."],
+  ["Planned", "Decided on, and lined up for later."],
+  ["In Consideration", "Being thought about. Nothing is promised yet."],
+  ["Launched", "Finished and ready to use."]
+].flatMap(([stage, about]) => {
+  const here = named(projects).filter((project) => project.stage === stage);
+  if (!here.length) return [];
+  return [rich("h2", stage), rich("p", about), ...here.map((project) => box("card", box("", rich("h3", project.name), project.text && rich("p", project.text))))];
+}));
+
+fill("commands", "The commands will be listed here soon.", (groups) => groups.flatMap((group) => {
+  const commands = named(group.commands);
+  if (!commands.length) return [];
+  const examples = commands.some((command) => command.example);
+  const heads = ["Command", "Description", ...(examples ? ["Example"] : [])];
+  const table = document.createElement("table");
+  const top = table.createTHead().insertRow();
+  const body = table.createTBody();
+  table.className = "grid cols-" + heads.length;
+  table.prepend(rich("caption", group.title || "Commands"));
+  for (const head of heads) {
+    const cell = rich("th", head);
+    cell.scope = "col";
+    top.append(cell);
+  }
+  for (const command of commands) {
+    const row = body.insertRow();
+    const name = document.createElement("th");
+    const about = rich("td", command.text);
+    name.scope = "row";
+    name.append(rich("code", command.name));
+    about.dataset.label = "Description";
+    row.append(name, about);
+    if (!examples) continue;
+    const example = document.createElement("td");
+    example.dataset.label = "Example";
+    example.append(command.example ? rich("code", command.example) : "None");
+    row.append(example);
+  }
+  return [group.title && rich("h2", group.title), group.text && rich("p", group.text), table];
+}));
 
 const brief = document.querySelector("[data-brief]");
 
