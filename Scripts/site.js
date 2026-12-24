@@ -180,6 +180,53 @@ if (faq) {
     .catch(() => say("The questions could not be loaded right now. Try again in a minute."));
 }
 
+const log = document.querySelector("#log-root");
+
+if (log) {
+  const make = (tag, text, name) => {
+    const part = document.createElement(tag);
+    if (name) part.className = name;
+    String(text || "").split("`").forEach((piece, index) => {
+      if (index % 2) {
+        const code = document.createElement("code");
+        code.textContent = piece;
+        part.append(code);
+      } else {
+        part.append(piece);
+      }
+    });
+    return part;
+  };
+  fetch("Data/changelog.json", { cache: "no-cache" })
+    .then((reply) => {
+      if (!reply.ok) throw new Error(String(reply.status));
+      return reply.json();
+    })
+    .then((versions) => {
+      const list = document.createElement("ol");
+      list.className = "log";
+      for (const version of (Array.isArray(versions) ? versions : []).filter((one) => one && one.version)) {
+        const item = document.createElement("li");
+        const card = document.createElement("article");
+        const title = make("h2", "Version " + version.version + " ");
+        if (version.tag) title.append(make("span", version.tag, "kind"));
+        card.append(title);
+        for (const section of Array.isArray(version.sections) ? version.sections : []) {
+          const lines = Array.isArray(section.items) ? section.items.filter(Boolean) : [];
+          if (section.title) card.append(make("h3", section.title));
+          if (!lines.length) continue;
+          const bullets = document.createElement("ul");
+          bullets.append(...lines.map((line) => make("li", line)));
+          card.append(bullets);
+        }
+        item.append(make("p", version.date, "when"), card);
+        list.append(item);
+      }
+      log.replaceChildren(list.children.length ? list : make("p", "No updates yet."));
+    })
+    .catch(() => log.replaceChildren(make("p", "The changelog could not be loaded right now. Try again in a minute.")));
+}
+
 const brief = document.querySelector("[data-brief]");
 
 if (brief) {
