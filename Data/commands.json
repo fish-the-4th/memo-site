@@ -1,0 +1,103 @@
+[
+  {
+    "title": "Reminders",
+    "text": "Memo delivers reminders by direct message.",
+    "commands": [
+      {
+        "name": "/remind when task [repeat]",
+        "text": "Creates a reminder. `/reminder add` does the same.",
+        "example": "/remind when:friday 9am task:Hand in the art form"
+      },
+      {
+        "name": "/reminders",
+        "text": "Displays all reminders, with buttons to edit or delete them. `/reminder list` and `/reminder view` do the same.",
+        "example": ""
+      }
+    ]
+  },
+  {
+    "title": "To-do Lists",
+    "text": "",
+    "commands": [
+      {
+        "name": "/todo add task [due] [list]",
+        "text": "Creates a task. A new list is created if the name does not exist.",
+        "example": "/todo add task:Maths homework due:friday list:School"
+      },
+      {
+        "name": "/todo list [list]",
+        "text": "Displays all tasks, or a single list. `/todo view` does the same.",
+        "example": "/todo list list:School"
+      }
+    ]
+  },
+  {
+    "title": "Notes",
+    "text": "",
+    "commands": [
+      {
+        "name": "/note add name note [color]",
+        "text": "Creates a note in pink, yellow or white.",
+        "example": "/note add name:Gift ideas note:Blue scarf"
+      },
+      {
+        "name": "/note find name",
+        "text": "Searches notes by name, then by content.",
+        "example": "/note find name:gift"
+      },
+      {
+        "name": "/notes",
+        "text": "Displays all notes. `/note list` and `/note view` do the same.",
+        "example": ""
+      }
+    ]
+  },
+  {
+    "title": "Briefs",
+    "text": "",
+    "commands": [
+      {
+        "name": "/brief",
+        "text": "Configures the daily and weekly briefs.",
+        "example": ""
+      }
+    ]
+  },
+  {
+    "title": "Settings and Data",
+    "text": "",
+    "commands": [
+      {
+        "name": "/settings",
+        "text": "Changes the time zone and clock format.",
+        "example": ""
+      },
+      {
+        "name": "/data",
+        "text": "Exports or deletes all stored data.",
+        "example": ""
+      }
+    ]
+  },
+  {
+    "title": "Message Commands",
+    "text": "Right-click a message, or press and hold it on a mobile device, then open Apps.",
+    "commands": [
+      {
+        "name": "Remind me",
+        "text": "Creates a reminder from the message.",
+        "example": ""
+      },
+      {
+        "name": "Add to to-do",
+        "text": "Creates a task from the message.",
+        "example": ""
+      },
+      {
+        "name": "Save as note",
+        "text": "Creates a note from the message.",
+        "example": ""
+      }
+    ]
+  }
+]
