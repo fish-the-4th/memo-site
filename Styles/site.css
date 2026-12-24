@@ -793,7 +793,8 @@ a.button.line:hover {
   padding: 18px 20px 20px;
 }
 
-.brief h3 {
+.brief h3,
+.brief .group {
   margin-top: 16px;
   color: #B5B7BD;
   font: 600 14px/1.4 var(--discord);
@@ -1344,6 +1345,61 @@ a.button.line:hover {
   margin-top: 0;
 }
 
+.points {
+  margin-top: 20px;
+}
+
+.points li {
+  position: relative;
+  max-width: 34em;
+  margin-top: 10px;
+  padding-left: 26px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+}
+
+.entry {
+  margin-top: 8px;
+}
+
+.entry small {
+  display: block;
+  color: #B5B7BD;
+  font-size: 13px;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border: 1px solid #3A3A42;
+  border-radius: 8px;
+  background: #1A1A1E;
+  color: #B5B7BD;
+  font-size: 14px;
+}
+
+.pick::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border: solid #B5B7BD;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
 .paper .notice {
   --fold: 30px;
   margin-top: 28px;
@@ -1449,6 +1505,12 @@ a.button.line:hover {
   .menus {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     margin-left: 0;
+  }
+}
+
+@media (min-width: 761px) {
+  .split.flip > .chat {
+    order: -1;
   }
 }
 
