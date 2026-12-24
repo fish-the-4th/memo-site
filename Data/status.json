@@ -1,0 +1,21 @@
+{
+  "updated": "December 24, 2026",
+  "parts": [
+    {
+      "name": "Memo bot",
+      "state": "testing",
+      "text": "Not launched yet. It is only online while it is being tested."
+    },
+    {
+      "name": "Reminders and briefs",
+      "state": "testing",
+      "text": "Sent only while the bot is online."
+    },
+    {
+      "name": "Website",
+      "state": "online",
+      "text": "You are looking at it."
+    }
+  ],
+  "incidents": []
+}
