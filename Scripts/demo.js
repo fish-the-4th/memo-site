@@ -92,7 +92,7 @@
       done(...inputs.map((input) => input.value.trim()));
     });
     panel.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.target.closest("option")) return;
       event.preventDefault();
       close();
     });
