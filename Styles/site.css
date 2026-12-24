@@ -1257,8 +1257,64 @@ a.button.line:hover {
   overflow-y: auto;
 }
 
-.docs .contents ul {
+.docs .contents ol {
+  columns: 1;
   margin-top: 8px;
+}
+
+.docs .contents a {
+  display: block;
+  padding: 4px 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.docs .text h2 + h3 {
+  margin-top: 20px;
+}
+
+.grid {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.grid caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grid th,
+.grid td {
+  padding: 12px 16px;
+  border: 1px solid #B9CFD7;
+  text-align: left;
+  vertical-align: top;
+}
+
+.grid thead th {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.grid tbody th {
+  font-weight: 700;
+}
+
+.grid.cols-2 thead th:first-child {
+  width: 32%;
+}
+
+.grid.cols-3 thead th:first-child {
+  width: 24%;
 }
 
 .docs .text h2 {
@@ -1400,6 +1456,63 @@ a.button.line:hover {
   rotate: 45deg;
 }
 
+.crew {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.crew + h2 {
+  margin-top: 56px;
+}
+
+#staff-root > h2 {
+  font-size: 38px;
+}
+
+.member {
+  --fold: 34px;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 16px 20px;
+  padding: 26px 26px 40px;
+}
+
+.member h2,
+.member h3 {
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+
+.member .role {
+  margin-top: 4px;
+  font-weight: 800;
+}
+
+.member .handle {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.member .about {
+  grid-column: 1 / -1;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  font: 400 42px/1 var(--hand);
+  object-fit: cover;
+}
+
 .paper .notice {
   --fold: 30px;
   margin-top: 28px;
@@ -1523,6 +1636,10 @@ a.button.line:hover {
     position: static;
     max-height: none;
     margin-top: 28px;
+  }
+
+  .docs .contents a {
+    padding: 9px 0;
   }
 
   .places {
@@ -1741,6 +1858,57 @@ a.button.line:hover {
     padding: 56px 0;
   }
 
+  .grid {
+    font-size: 16px;
+  }
+
+  .grid th,
+  .grid td {
+    padding: 10px;
+  }
+
+  .grid.cols-3 thead {
+    display: none;
+  }
+
+  .grid.cols-3,
+  .grid.cols-3 tbody,
+  .grid.cols-3 tr,
+  .grid.cols-3 th,
+  .grid.cols-3 td {
+    display: block;
+  }
+
+  .grid.cols-3 tr {
+    border: 1px solid #B9CFD7;
+  }
+
+  .grid.cols-3 tr + tr {
+    margin-top: 12px;
+  }
+
+  .grid.cols-3 th,
+  .grid.cols-3 td {
+    border: 0;
+  }
+
+  .grid.cols-3 tbody th {
+    background: var(--sky-pale);
+  }
+
+  .grid.cols-3 tbody th code {
+    padding: 0;
+  }
+
+  .grid.cols-3 td {
+    padding: 8px 10px;
+  }
+
+  .grid.cols-3 td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+
   .card {
     flex-direction: column;
     gap: 12px;
@@ -1759,6 +1927,10 @@ a.button.line:hover {
 }
 
 @media (max-width: 370px) {
+  .docs .grid code {
+    white-space: normal;
+  }
+
   .bar .button {
     display: none;
   }
