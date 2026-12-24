@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Documentation: Memo</title>
-<meta name="description" content="How to use Memo: every command, the times you can type, and fixes for common problems.">
+<meta name="description" content="The official Memo documentation: installation, command reference, date and time formats, usage limits and troubleshooting.">
 <meta name="theme-color" content="#7FD8F0">
 <link rel="icon" type="image/png" href="Images/icon.png">
 <link rel="apple-touch-icon" href="Images/icon.png">
@@ -31,166 +31,325 @@
 <main id="main" class="wrap">
 <div class="paper docs">
   <div class="intro">
-    <h1>Documentation</h1>
-    <p>Welcome! This is everything you need to know about Memo, from your first reminder to a brief every morning.</p>
+    <h1>Memo Documentation</h1>
+    <p>The official reference for installing, configuring and using Memo.</p>
+    <p class="dates"><b>Last updated:</b> December 24, 2026</p>
   </div>
   <nav class="contents" aria-labelledby="contents">
     <h2 id="contents">Contents</h2>
-    <ul>
-      <li><a href="#getting-started">Getting started</a></li>
-      <li><a href="#every-command">Every command</a></li>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#installation-and-setup">Installation and Setup</a></li>
+      <li><a href="#command-reference">Command Reference</a></li>
       <li><a href="#reminders">Reminders</a></li>
-      <li><a href="#times-you-can-type">Times you can type</a></li>
-      <li><a href="#to-do-lists">To-do lists</a></li>
+      <li><a href="#date-and-time-formats">Date and Time Formats</a></li>
+      <li><a href="#task-management">Task Management</a></li>
       <li><a href="#notes">Notes</a></li>
-      <li><a href="#right-click-a-message">Right-click a message</a></li>
+      <li><a href="#message-commands">Message Commands</a></li>
       <li><a href="#briefs">Briefs</a></li>
-      <li><a href="#settings-and-your-data">Settings and your data</a></li>
-      <li><a href="#limits">Limits</a></li>
-      <li><a href="#something-not-working">Something not working</a></li>
-    </ul>
+      <li><a href="#account-settings">Account Settings</a></li>
+      <li><a href="#data-management">Data Management</a></li>
+      <li><a href="#limits">Usage Limits</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#support">Support</a></li>
+    </ol>
   </nav>
   <div class="text">
 <section>
-<h2 id="getting-started">Getting started</h2>
-<p>Memo hasn't launched yet, so you can't add it today. When it does, this is all it takes:</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>Memo is a personal assistant for Discord. It stores reminders, tasks and notes, and delivers scheduled summaries by direct message. This documentation describes how to install, configure and use Memo.</p>
+<h3>1.1 Availability</h3>
+<p>Memo is installed to an individual Discord account rather than to a server. Once installed, its commands are available in servers, group chats and direct messages.</p>
+<div class="note notice">
+  <p><b>Notice:</b> Memo has not been released to the public yet. Features and limits may change before release.</p>
+</div>
+<h3>1.2 Response Visibility</h3>
+<p>Outside direct messages with Memo, every response is visible only to the person who used the command.</p>
+</section>
+
+<section>
+<h2 id="installation-and-setup">2. Installation and Setup</h2>
+<h3>2.1 Installing Memo</h3>
+<p>Installation will be available from this website once Memo is released.</p>
 <ol class="steps">
-  <li>Press <b>Add Memo</b> on this website and choose to add it to your own account.</li>
-  <li>Try <code>/remind</code>. Put <code>1min</code> in the first box and anything you like in the second.</li>
-  <li>Wait for the DM. If it arrives, everything works.</li>
-  <li>Open <code>/settings</code> and set your time zone, so times like <code>5pm</code> mean your 5 PM.</li>
+  <li>Select <b>Add Memo</b> at the top of any page on this website.</li>
+  <li>Choose to add Memo to your own account, then authorize the request in Discord.</li>
+  <li>Type <code>/</code> in any message box and confirm that Memo's commands are listed.</li>
 </ol>
-<p>Didn't get the DM? See <a href="#something-not-working">Something not working</a>.</p>
+<h3>2.2 Setting a Time Zone</h3>
+<p>Memo requires a time zone to interpret calendar dates and clock times. It requests one the first time it is needed.</p>
+<ol class="steps">
+  <li>Run <code>/settings</code> and select <b>Set time zone</b>.</li>
+  <li>Enter a city or country.</li>
+  <li>If several results are returned, select the one that shows your current local time.</li>
+</ol>
+<h3>2.3 Verifying Delivery</h3>
+<p>Run <code>/remind</code> with <code>when</code> set to <code>1min</code>. If the direct message arrives after one minute, Memo is configured correctly. If it does not, refer to <a href="#troubleshooting">Troubleshooting</a>.</p>
 </section>
 
 <section>
-<h2 id="every-command">Every command</h2>
-<dl class="facts two wide">
-  <div><dt><code>/remind</code></dt><dd>Set a reminder. <code>/reminder add</code> does the same thing.</dd></div>
-  <div><dt><code>/reminders</code></dt><dd>See, edit or delete your reminders. Also <code>/reminder list</code> and <code>/reminder view</code>.</dd></div>
-  <div><dt><code>/todo add</code></dt><dd>Add a task, with a due date and a list if you want them.</dd></div>
-  <div><dt><code>/todo list</code></dt><dd>See, edit, tick off or delete your tasks. Also <code>/todo view</code>.</dd></div>
-  <div><dt><code>/note add</code></dt><dd>Save a note.</dd></div>
-  <div><dt><code>/note find</code></dt><dd>Find a note by its name, or by what it says.</dd></div>
-  <div><dt><code>/notes</code></dt><dd>See all your notes. Also <code>/note list</code> and <code>/note view</code>.</dd></div>
-  <div><dt><code>/brief</code></dt><dd>Set up your daily and weekly briefs.</dd></div>
-  <div><dt><code>/settings</code></dt><dd>Change your time zone and clock.</dd></div>
-  <div><dt><code>/data</code></dt><dd>Download or delete everything Memo has saved about you.</dd></div>
-</dl>
-<p>Commands work in servers, group chats and DMs. Outside your DMs with Memo, only you can see the replies.</p>
+<h2 id="command-reference">3. Command Reference</h2>
+<h3>3.1 Slash Commands</h3>
+<table class="grid cols-3">
+  <caption>Slash commands</caption>
+  <thead><tr><th scope="col">Command</th><th scope="col">Description</th><th scope="col">Equivalent</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>/remind</code></th><td data-label="Description">Creates a reminder.</td><td data-label="Equivalent"><code>/reminder add</code></td></tr>
+    <tr><th scope="row"><code>/reminders</code></th><td data-label="Description">Displays all reminders.</td><td data-label="Equivalent"><code>/reminder list</code> <code>/reminder view</code></td></tr>
+    <tr><th scope="row"><code>/todo add</code></th><td data-label="Description">Creates a task.</td><td data-label="Equivalent">None</td></tr>
+    <tr><th scope="row"><code>/todo list</code></th><td data-label="Description">Displays all tasks, or a single list.</td><td data-label="Equivalent"><code>/todo view</code></td></tr>
+    <tr><th scope="row"><code>/note add</code></th><td data-label="Description">Creates a note.</td><td data-label="Equivalent">None</td></tr>
+    <tr><th scope="row"><code>/note find</code></th><td data-label="Description">Searches notes by name or content.</td><td data-label="Equivalent">None</td></tr>
+    <tr><th scope="row"><code>/notes</code></th><td data-label="Description">Displays all notes.</td><td data-label="Equivalent"><code>/note list</code> <code>/note view</code></td></tr>
+    <tr><th scope="row"><code>/brief</code></th><td data-label="Description">Configures the daily and weekly briefs.</td><td data-label="Equivalent">None</td></tr>
+    <tr><th scope="row"><code>/settings</code></th><td data-label="Description">Changes the time zone and clock format.</td><td data-label="Equivalent">None</td></tr>
+    <tr><th scope="row"><code>/data</code></th><td data-label="Description">Exports or deletes all stored data.</td><td data-label="Equivalent">None</td></tr>
+  </tbody>
+</table>
+<h3>3.2 Message Commands</h3>
+<p>Message commands are run on an existing Discord message. They are described in <a href="#message-commands">Message Commands</a>.</p>
 </section>
 
 <section>
-<h2 id="reminders">Reminders</h2>
-<p>Use <code>/remind</code>, say when, and say what. Memo sends you a DM when it's time.</p>
-<h3>In the DM</h3>
+<h2 id="reminders">4. Reminders</h2>
+<h3>4.1 Creating a Reminder</h3>
+<p>Use <code>/remind</code> to schedule a reminder. Memo delivers it by direct message at the specified time.</p>
+<table class="grid cols-3">
+  <caption>Parameters</caption>
+  <thead><tr><th scope="col">Parameter</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>when</code></th><td data-label="Required">Yes</td><td data-label="Description">The delivery time. Refer to <a href="#date-and-time-formats">Date and Time Formats</a>.</td></tr>
+    <tr><th scope="row"><code>task</code></th><td data-label="Required">Yes</td><td data-label="Description">The reminder text, up to 200 characters.</td></tr>
+    <tr><th scope="row"><code>repeat</code></th><td data-label="Required">No</td><td data-label="Description">The recurrence schedule. Reminders do not repeat by default.</td></tr>
+  </tbody>
+</table>
+<h3>4.2 Responding to a Reminder</h3>
+<p>Each delivered reminder includes the following controls.</p>
+<table class="grid cols-2">
+  <caption>Reminder controls</caption>
+  <thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Done</th><td data-label="Action">Completes and removes the reminder.</td></tr>
+    <tr><th scope="row">Snooze 10m</th><td data-label="Action">Delivers the reminder again after 10 minutes.</td></tr>
+    <tr><th scope="row">Snooze 1h</th><td data-label="Action">Delivers the reminder again after 1 hour.</td></tr>
+    <tr><th scope="row">Tomorrow</th><td data-label="Action">Delivers the reminder again after 24 hours.</td></tr>
+    <tr><th scope="row">Other time</th><td data-label="Action">Delivers the reminder again at a time you enter.</td></tr>
+  </tbody>
+</table>
+<h3>4.3 Recurring Reminders</h3>
+<p>A reminder can repeat every day, Monday to Friday, every week or every month. Set the schedule with the <code>repeat</code> parameter, or include it in <code>when</code>, for example <code>every monday 7:30am</code>.</p>
 <ul>
-  <li><b>Done</b> finishes it.</li>
-  <li><b>Snooze 10m</b>, <b>Snooze 1h</b> and <b>Tomorrow</b> send it again later. Tomorrow means the same time the next day.</li>
-  <li><b>Other time</b> lets you type any time, like <code>45min</code> or <code>8pm</code>.</li>
+  <li>Selecting <b>Done</b> completes the current occurrence only. Later occurrences are still delivered until the reminder is deleted.</li>
+  <li>If a monthly reminder falls on a date that a month does not have, it is delivered on the last day of that month.</li>
 </ul>
-<h3>Repeating reminders</h3>
-<p>Pick an option in the <b>repeat</b> box: every day, Monday to Friday, every week or every month. You can also just type it, like <code>every monday 7:30am</code>.</p>
-<p>Pressing Done only finishes that one. The next one still comes until you delete the reminder.</p>
-<h3>Changing your mind</h3>
-<p>Press <b>Undo</b> right after you set one, or open <code>/reminders</code> to edit or delete it later.</p>
-</section>
-
-<section>
-<h2 id="times-you-can-type">Times you can type</h2>
-<dl class="facts two wide">
-  <div><dt>From now</dt><dd><code>30sec</code> <code>10min</code> <code>2hr 30min</code> <code>3 days</code> <code>1 week</code> <code>1mon</code></dd></div>
-  <div><dt>A time</dt><dd><code>5pm</code> <code>17:30</code> <code>noon</code></dd></div>
-  <div><dt>A day</dt><dd><code>tomorrow 5pm</code> <code>friday 9am</code> <code>24 dec 6pm</code></dd></div>
-  <div><dt>Repeating</dt><dd><code>every day 8am</code> <code>every weekday 7am</code> <code>every monday 7:30am</code></dd></div>
-</dl>
+<h3>4.4 Managing Reminders</h3>
+<p>Run <code>/reminders</code> to view, edit or delete scheduled reminders. A reminder can also be edited or removed from its confirmation message.</p>
+<h3>4.5 Delivery and Retention</h3>
 <ul>
-  <li><code>m</code> is minutes and <code>mon</code> is months.</li>
-  <li>A reminder with a day but no time is sent at 9 AM.</li>
-  <li>For dates like <code>3/4</code>, Memo asks you to write the month as a word, because it can't tell which number is the day.</li>
-  <li>Reminders and due dates can be up to 5 years ahead.</li>
+  <li>If your privacy settings block direct messages from Memo, the reminder is marked as missed in <code>/reminders</code>.</li>
+  <li>If delivery fails for another reason, Memo tries again up to three times.</li>
+  <li>If Memo is offline at the scheduled time, the reminder is delivered late and labeled accordingly.</li>
+  <li>Delivered reminders that receive no response are deleted after 30 days.</li>
 </ul>
 </section>
 
 <section>
-<h2 id="to-do-lists">To-do lists</h2>
-<p>Add a task with <code>/todo add</code>, then open <code>/todo list</code> to tick it off.</p>
+<h2 id="date-and-time-formats">5. Date and Time Formats</h2>
+<h3>5.1 Accepted Formats</h3>
+<table class="grid cols-2">
+  <caption>Accepted formats</caption>
+  <thead><tr><th scope="col">Type</th><th scope="col">Examples</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Duration</th><td data-label="Examples"><code>30sec</code> <code>10min</code> <code>2hr 30min</code> <code>3 days</code> <code>1 week</code> <code>1mon</code></td></tr>
+    <tr><th scope="row">Clock time</th><td data-label="Examples"><code>5pm</code> <code>17:30</code> <code>noon</code></td></tr>
+    <tr><th scope="row">Relative day</th><td data-label="Examples"><code>tomorrow 5pm</code> <code>friday 9am</code></td></tr>
+    <tr><th scope="row">Calendar date</th><td data-label="Examples"><code>24 dec 6pm</code> <code>15 march 2027</code> <code>2027-03-15</code></td></tr>
+    <tr><th scope="row">Recurrence</th><td data-label="Examples"><code>every day 8am</code> <code>every weekday 7am</code> <code>every monday 7:30am</code></td></tr>
+  </tbody>
+</table>
+<h3>5.2 Interpretation Rules</h3>
 <ul>
-  <li><b>Due dates:</b> tasks with a date are sorted into Overdue, Due today and Coming up.</li>
-  <li><b>Several at once:</b> press Add tasks and write one on each line.</li>
-  <li><b>Edit or delete:</b> pick the task from the menu under your list.</li>
-  <li><b>Separate lists:</b> type a name in the <b>list</b> box, like School, and Memo makes it. Switch between lists with the second menu.</li>
-  <li><b>Finished tasks</b> stay where they are for 12 hours, move to the bottom, and are deleted after 30 days. Clear done removes them straight away.</li>
+  <li>The abbreviation <code>m</code> represents minutes, and <code>mon</code> represents months.</li>
+  <li>A clock time without a date refers to its next occurrence.</li>
+  <li>A weekday without a date refers to its next occurrence.</li>
+  <li>A reminder with a weekday or calendar date but no time is delivered at 9:00 AM.</li>
+  <li><code>tomorrow</code> without a time refers to the current time on the following day.</li>
+  <li><code>midnight</code> refers to 11:59 PM on the specified day.</li>
+  <li>Ambiguous numeric dates such as <code>3/4</code> are not accepted. Write the month as a word instead.</li>
+  <li>Dates cannot be in the past or more than 5 years in the future.</li>
 </ul>
-<p>Deleting a list keeps its tasks.</p>
 </section>
 
 <section>
-<h2 id="notes">Notes</h2>
-<p>Save one with <code>/note add</code>. For a note with more than one line, open <code>/notes</code> and press New note.</p>
+<h2 id="task-management">6. Task Management</h2>
+<h3>6.1 Creating a Task</h3>
+<p>Use <code>/todo add</code> to create a task. To create several at once, run <code>/todo list</code>, select <b>Add tasks</b> and enter one task per line.</p>
+<table class="grid cols-3">
+  <caption>Parameters</caption>
+  <thead><tr><th scope="col">Parameter</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>task</code></th><td data-label="Required">Yes</td><td data-label="Description">The task description, up to 200 characters.</td></tr>
+    <tr><th scope="row"><code>due</code></th><td data-label="Required">No</td><td data-label="Description">The due date, with or without a time.</td></tr>
+    <tr><th scope="row"><code>list</code></th><td data-label="Required">No</td><td data-label="Description">The list that contains the task. A new list is created if the name does not exist.</td></tr>
+  </tbody>
+</table>
+<h3>6.2 Task Organization</h3>
+<p>When at least one task has a due date, tasks are grouped under the following headings.</p>
+<table class="grid cols-2">
+  <caption>Task groups</caption>
+  <thead><tr><th scope="col">Group</th><th scope="col">Contents</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Overdue</th><td data-label="Contents">Tasks whose due date or time has passed.</td></tr>
+    <tr><th scope="row">Due today</th><td data-label="Contents">Tasks due on the current day.</td></tr>
+    <tr><th scope="row">Coming up</th><td data-label="Contents">Tasks due on a later day.</td></tr>
+    <tr><th scope="row">Any time</th><td data-label="Contents">Tasks without a due date.</td></tr>
+    <tr><th scope="row">Done</th><td data-label="Contents">Tasks completed more than 12 hours ago.</td></tr>
+  </tbody>
+</table>
+<h3>6.3 Managing Tasks</h3>
 <ul>
-  <li><b>Find:</b> <code>/note find</code> looks at names first, then inside the notes.</li>
-  <li><b>Pin:</b> pinned notes stay at the top.</li>
-  <li><b>Colors:</b> pink, yellow or white.</li>
+  <li>Select <b>Done</b> beside a task to complete it, or <b>Undo</b> to reopen it.</li>
+  <li>To edit or delete a task, choose it from the <b>Edit or delete a task</b> menu.</li>
 </ul>
+<h3>6.4 Managing Lists</h3>
+<p>Use the list menu to switch between lists, or to create, rename or delete one. List names can contain up to 30 characters. Deleting a list does not delete its tasks.</p>
+<h3>6.5 Completed Tasks</h3>
+<p>A completed task keeps its position for 12 hours, then moves to the <b>Done</b> group. Completed tasks are deleted after 30 days, or immediately when you select <b>Clear done</b>.</p>
 </section>
 
 <section>
-<h2 id="right-click-a-message">Right-click a message</h2>
-<p>Right-click any message, or hold it down on a phone, and open <b>Apps</b>. Pick one of these:</p>
-<ul>
-  <li><b>Remind me</b> sends the message back to you at the time you choose.</li>
-  <li><b>Add to to-do</b> turns it into a task.</li>
-  <li><b>Save as note</b> keeps it for later.</li>
-</ul>
-<p>Memo saves who wrote it, and gives you a button that goes back to the message. This is the only way Memo sees a message. It can't read your chats.</p>
+<h2 id="notes">7. Notes</h2>
+<h3>7.1 Creating a Note</h3>
+<p>Use <code>/note add</code> to create a note. To write a note with several lines, run <code>/notes</code> and select <b>New note</b>.</p>
+<table class="grid cols-3">
+  <caption>Parameters</caption>
+  <thead><tr><th scope="col">Parameter</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>name</code></th><td data-label="Required">Yes</td><td data-label="Description">The note title, up to 50 characters.</td></tr>
+    <tr><th scope="row"><code>note</code></th><td data-label="Required">Yes</td><td data-label="Description">The note content, up to 1,000 characters.</td></tr>
+    <tr><th scope="row"><code>color</code></th><td data-label="Required">No</td><td data-label="Description">Pink, yellow or white. The default is pink.</td></tr>
+  </tbody>
+</table>
+<h3>7.2 Searching Notes</h3>
+<p><code>/note find</code> searches note names first. If no name matches, it searches the content of each note. A single result opens automatically.</p>
+<h3>7.3 Managing Notes</h3>
+<p>Run <code>/notes</code> and choose a note to edit, pin or delete it. Pinned notes appear at the top of the list.</p>
 </section>
 
 <section>
-<h2 id="briefs">Briefs</h2>
-<p>A brief is one DM with everything you need to know. Turn them on in <code>/brief</code>. Both start off.</p>
-<ul>
-  <li><b>Daily brief:</b> what's overdue, what's due today and today's reminders. You can tick tasks off inside it.</li>
-  <li><b>Weekly brief:</b> how many tasks you finished, what's still overdue, and the week ahead.</li>
-</ul>
-<p>Pick the time and days yourself. If there is nothing to say, Memo skips it. Press <b>Send one now</b> to see what one looks like.</p>
+<h2 id="message-commands">8. Message Commands</h2>
+<h3>8.1 Using a Message Command</h3>
+<p>Right-click a message, or press and hold it on a mobile device. Select <b>Apps</b>, then choose a command.</p>
+<table class="grid cols-2">
+  <caption>Message commands</caption>
+  <thead><tr><th scope="col">Command</th><th scope="col">Action</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Remind me</th><td data-label="Action">Creates a reminder from the message.</td></tr>
+    <tr><th scope="row">Add to to-do</th><td data-label="Action">Creates a task from the message.</td></tr>
+    <tr><th scope="row">Save as note</th><td data-label="Action">Creates a note from the message.</td></tr>
+  </tbody>
+</table>
+<h3>8.2 Information Saved</h3>
+<p>Memo saves the message text, its author, its location and a link to the original. Attachments are not saved. Text beyond the applicable character limit is shortened.</p>
+<p>Memo cannot read conversations. It receives a message only when you run a message command on it.</p>
 </section>
 
 <section>
-<h2 id="settings-and-your-data">Settings and your data</h2>
-<p><code>/settings</code> changes your time zone and lets you pick a 12 hour or 24 hour clock.</p>
-<p><code>/data</code> shows what Memo has saved about you. <b>Download</b> gives you all of it in one file. <b>Delete everything</b> asks once, then removes it for good.</p>
-<p>Deleted a single reminder, task or note by mistake? You have 10 minutes to press Undo. That doesn't work for Delete everything.</p>
-<p>Read the <a href="privacy.html">Privacy Policy</a> to see exactly what is saved and for how long.</p>
+<h2 id="briefs">9. Briefs</h2>
+<p>A brief is a scheduled direct message that summarizes tasks and reminders. Both briefs are disabled by default.</p>
+<h3>9.1 Brief Types</h3>
+<table class="grid cols-3">
+  <caption>Brief types</caption>
+  <thead><tr><th scope="col">Brief</th><th scope="col">Contents</th><th scope="col">Default schedule</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Daily</th><td data-label="Contents">Overdue tasks, tasks due today and reminders for the day. Tasks can be completed from the brief.</td><td data-label="Default schedule">Monday to Friday, 7:15 AM</td></tr>
+    <tr><th scope="row">Weekly</th><td data-label="Contents">The number of tasks completed, overdue tasks and the week ahead.</td><td data-label="Default schedule">Sunday, 6:00 PM</td></tr>
+  </tbody>
+</table>
+<h3>9.2 Configuring a Brief</h3>
+<ol class="steps">
+  <li>Run <code>/brief</code>.</li>
+  <li>Select <b>Turn on</b> under the brief you want to receive.</li>
+  <li>Select <b>Change time</b> to set the delivery time and days.</li>
+  <li>Select <b>Send one now</b> to preview the brief.</li>
+</ol>
+<p>The daily brief can be delivered on any combination of days. The weekly brief is delivered on one day. A scheduled brief with no content is not sent.</p>
 </section>
 
 <section>
-<h2 id="limits">Limits</h2>
-<dl class="facts two wide">
-  <div><dt>Reminders</dt><dd>50, and 10 of them can repeat</dd></div>
-  <div><dt>Tasks to do</dt><dd>200</dd></div>
-  <div><dt>To-do lists</dt><dd>5</dd></div>
-  <div><dt>Notes</dt><dd>100, with 5 pinned</dd></div>
-  <div><dt>Length</dt><dd>200 characters for a reminder or task, 1,000 for a note</dd></div>
-</dl>
-<p>These may change before launch.</p>
+<h2 id="account-settings">10. Account Settings</h2>
+<p>Run <code>/settings</code> to manage the following preferences.</p>
+<table class="grid cols-2">
+  <caption>Account settings</caption>
+  <thead><tr><th scope="col">Setting</th><th scope="col">Description</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Time zone</th><td data-label="Description">Determines how dates and times are interpreted. Recurring reminders and briefs follow the new time zone when it changes.</td></tr>
+    <tr><th scope="row">Clock</th><td data-label="Description">Displays times in 12-hour or 24-hour format, or follows your Discord settings.</td></tr>
+  </tbody>
+</table>
 </section>
 
 <section>
-<h2 id="something-not-working">Something not working</h2>
-<h3>The commands don't show up</h3>
-<p>Press Ctrl+R to reload Discord, or close and reopen the app on your phone. If they are still missing, open User Settings, then Authorized Apps, and check that Memo is there.</p>
-<h3>My reminder didn't arrive</h3>
-<p>Check that your Discord privacy settings allow DMs from Memo. A reminder that couldn't be sent isn't lost: it's marked as missed in <code>/reminders</code>. If Memo was offline, the reminder arrives late instead.</p>
-<h3>It came at the wrong time</h3>
-<p>Open <code>/settings</code> and check your time zone.</p>
-<h3>Memo can't read my time</h3>
-<p>Look at <a href="#times-you-can-type">Times you can type</a>, then press Try again. Memo keeps what you wrote.</p>
-<h3>Discord says the app didn't respond</h3>
-<p>Memo may be offline. Look at the <a href="status.html">status page</a>, then try again in a minute.</p>
-<h3>Still stuck?</h3>
-<p data-support-off>Our support server opens before launch, and its link will be here.</p>
-<p data-support-on hidden>Ask us in the <a data-support href="index.html">Memo support server</a>.</p>
+<h2 id="data-management">11. Data Management</h2>
+<h3>11.1 Exporting Data</h3>
+<p>Run <code>/data</code> and select <b>Download</b> to receive a copy of all stored data in a single file named <code>memo-data.json</code>.</p>
+<h3>11.2 Deleting Data</h3>
+<p>Run <code>/data</code> and select <b>Delete everything</b>, then confirm. This removes all reminders, tasks, lists, notes and settings.</p>
+<div class="note notice">
+  <p><b>Warning:</b> Deleting all data is permanent and cannot be undone.</p>
+</div>
+<h3>11.3 Recovering Deleted Items</h3>
+<p>A deleted reminder, task or note can be restored for 10 minutes with the undo button. Recovery is not available if Memo restarts during that time.</p>
+<h3>11.4 Removing Memo</h3>
+<p>To remove Memo, open <b>User Settings</b> in Discord, then <b>Authorized Apps</b>. Removing Memo does not delete stored data. Run <code>/data</code> first if you want it deleted.</p>
+<h3>11.5 Privacy</h3>
+<p>The text of reminders, tasks and notes is encrypted in the database. For details of what is stored and for how long, refer to the <a href="privacy.html">Privacy Policy</a>.</p>
+</section>
+
+<section>
+<h2 id="limits">12. Usage Limits</h2>
+<p>The following limits apply to each account.</p>
+<table class="grid cols-2">
+  <caption>Usage limits</caption>
+  <thead><tr><th scope="col">Resource</th><th scope="col">Limit</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Active reminders</th><td data-label="Limit">50, of which 10 can be recurring</td></tr>
+    <tr><th scope="row">Open tasks</th><td data-label="Limit">200</td></tr>
+    <tr><th scope="row">Task lists</th><td data-label="Limit">5</td></tr>
+    <tr><th scope="row">Notes</th><td data-label="Limit">100, of which 5 can be pinned</td></tr>
+    <tr><th scope="row">Reminder and task length</th><td data-label="Limit">200 characters</td></tr>
+    <tr><th scope="row">Note length</th><td data-label="Limit">1,000 characters</td></tr>
+    <tr><th scope="row">Scheduling range</th><td data-label="Limit">5 years</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section>
+<h2 id="troubleshooting">13. Troubleshooting</h2>
+<h3>13.1 Commands Are Not Displayed</h3>
+<ol class="steps">
+  <li>Reload Discord with Ctrl+R, or close and reopen the mobile app.</li>
+  <li>Open <b>User Settings</b>, then <b>Authorized Apps</b>, and confirm that Memo is listed.</li>
+</ol>
+<h3>13.2 A Reminder Was Not Delivered</h3>
+<ol class="steps">
+  <li>Confirm that your Discord privacy settings allow direct messages from Memo.</li>
+  <li>Run <code>/reminders</code> and check whether the reminder is marked as missed.</li>
+  <li>Check the <a href="status.html">status page</a>. If Memo was offline, the reminder is delivered when service resumes.</li>
+</ol>
+<h3>13.3 A Reminder Was Delivered at the Wrong Time</h3>
+<p>Run <code>/settings</code> and confirm that the time zone is correct.</p>
+<h3>13.4 A Date or Time Was Not Recognized</h3>
+<p>Compare the entry with the <a href="#date-and-time-formats">accepted formats</a>, then select <b>Try again</b>. The original entry is kept.</p>
+<h3>13.5 The Application Did Not Respond</h3>
+<p>This Discord message usually indicates that Memo is offline. Check the <a href="status.html">status page</a> and try again in a minute.</p>
+</section>
+
+<section>
+<h2 id="support">14. Support</h2>
+<p data-support-off>A support server will open before release. A link will be published here.</p>
+<p data-support-on hidden>For further assistance, contact the team in the <a data-support href="index.html">Memo support server</a>.</p>
+<p>Use of Memo is subject to the <a href="terms.html">Terms of Service</a> and the <a href="acceptable-use.html">Acceptable Use Policy</a>.</p>
 </section>
   </div>
 </div>
@@ -207,7 +366,7 @@
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="terms.html">Terms</a></li>
     </ul>
-    <p>Made by Fish The 4th</p>
+    <p>Made by Fish98547</p>
     <p>Memo is an independent project and is not affiliated with Discord Inc.</p>
   </div>
 </footer>
