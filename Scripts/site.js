@@ -227,6 +227,54 @@ if (log) {
     .catch(() => log.replaceChildren(make("p", "The changelog could not be loaded right now. Try again in a minute.")));
 }
 
+const board = document.querySelector("#status-root");
+
+if (board) {
+  const STATES = { online: "Online", testing: "Testing", problem: "Problems", down: "Offline", fixed: "Fixed" };
+  const spot = (name) => board.querySelector("[data-" + name + "]");
+  const make = (tag, text, name) => {
+    const part = document.createElement(tag);
+    if (name) part.className = name;
+    part.textContent = text || "";
+    return part;
+  };
+  const badge = (state) => make("span", STATES[state] || state, "state is-" + (STATES[state] ? state : "testing"));
+  fetch("Data/status.json", { cache: "no-cache" })
+    .then((reply) => {
+      if (!reply.ok) throw new Error(String(reply.status));
+      return reply.json();
+    })
+    .then((status) => {
+      const parts = Array.isArray(status.parts) ? status.parts : [];
+      const incidents = Array.isArray(status.incidents) ? status.incidents : [];
+      const has = (state) => parts.some((part) => part.state === state);
+      let title = "Everything is working";
+      if (has("testing")) title = "Memo is being tested";
+      if (has("problem")) title = "Something isn't working right";
+      if (has("down")) title = "Something is offline";
+      spot("title").textContent = title;
+      spot("updated").textContent = "Updated by hand. Last checked " + status.updated + ".";
+      spot("parts").replaceChildren(...parts.map((part) => {
+        const card = make("div", "", "card");
+        const words = document.createElement("div");
+        words.append(make("h3", part.name), make("p", part.text));
+        card.append(words, badge(part.state));
+        return card;
+      }));
+      if (!incidents.length) return spot("incidents").replaceChildren(make("p", "Nothing has been reported."));
+      spot("incidents").replaceChildren(...incidents.map((one) => {
+        const card = make("div", "", "card");
+        const words = document.createElement("div");
+        words.append(make("h3", one.title), make("p", one.date, "when"), make("p", one.text));
+        card.append(words, badge(one.state));
+        return card;
+      }));
+    })
+    .catch(() => {
+      spot("updated").textContent = "The status could not be loaded right now. Try again in a minute.";
+    });
+}
+
 const brief = document.querySelector("[data-brief]");
 
 if (brief) {
