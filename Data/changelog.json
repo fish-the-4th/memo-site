@@ -1,0 +1,120 @@
+[
+  {
+    "version": "0.4",
+    "date": "December 24, 2026",
+    "tag": "New",
+    "sections": [
+      {
+        "title": "Reminders",
+        "items": [
+          "Use real times: `/remind tomorrow 5pm`, `friday 9am` or `24 dec 6pm`.",
+          "Repeating reminders: daily, weekdays, weekly or monthly. You can also type `every monday 7:30am`."
+        ]
+      },
+      {
+        "title": "Right-click a message",
+        "items": [
+          "Open Apps on any message to pick Remind me, Add to to-do or Save as note.",
+          "Memo keeps who wrote it, and a button that takes you back to the message."
+        ]
+      },
+      {
+        "title": "To-do lists and notes",
+        "items": [
+          "Make up to 5 separate lists, like School and Home.",
+          "Pin up to 5 notes, and pick pink, yellow or white for each one."
+        ]
+      },
+      {
+        "title": "Your settings and data",
+        "items": [
+          "`/settings` changes your time zone and picks a 12 or 24 hour clock.",
+          "`/data` downloads or deletes everything Memo has saved about you."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.3",
+    "date": "December 22, 2026",
+    "tag": "New",
+    "sections": [
+      {
+        "title": "Briefs",
+        "items": [
+          "Daily brief: a DM with what is overdue, what is due today and your reminders. Tick tasks off right inside it.",
+          "Weekly brief: how many tasks you finished, and the week ahead, day by day.",
+          "`/brief` turns each one on or off and picks the time and days. Both start off."
+        ]
+      },
+      {
+        "title": "Due dates",
+        "items": [
+          "Add a date to any task, like `friday` or `24 dec 3pm`.",
+          "Your to-do list is now sorted into Overdue, Due today, Coming up and Any time.",
+          "Memo asks for your time zone once, by city or country."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.2.1",
+    "date": "December 22, 2026",
+    "tag": "New",
+    "sections": [
+      {
+        "title": "",
+        "items": [
+          "The to-do list has a new look, with checkboxes and Done and Undo buttons.",
+          "Tasks you tick off stay in place for 12 hours, then move to the bottom."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.2",
+    "date": "December 22, 2026",
+    "tag": "New",
+    "sections": [
+      {
+        "title": "Every message has a new look",
+        "items": [
+          "Replies are now colored cards with the buttons inside.",
+          "Deleted something by mistake? You have 10 minutes to put it back."
+        ]
+      },
+      {
+        "title": "New things to do",
+        "items": [
+          "Reminders: Memo suggests times as you type, and you can snooze for any amount of time.",
+          "To-do: add several tasks at once, and clear the finished ones with one button.",
+          "Notes: edit them, delete them and write more than one line. Finding a note now looks inside it too."
+        ]
+      },
+      {
+        "title": "Faster",
+        "items": [
+          "Reminders are sent right on time. Before, they could be up to a second late.",
+          "Memo replies faster after a quiet spell."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.1",
+    "date": "December 22, 2026",
+    "tag": "New",
+    "sections": [
+      {
+        "title": "",
+        "items": [
+          "The first version of Memo.",
+          "Reminders: set one with `/remind` and Memo sends you a DM, with Done and Snooze buttons.",
+          "To-do: add tasks with `/todo add`, then check them off.",
+          "Notes: save something with `/note add` and find it again with `/note find`.",
+          "What you write is encrypted, and replies in servers are only visible to you."
+        ]
+      }
+    ]
+  }
+]
