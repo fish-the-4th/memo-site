@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Status: Memo</title>
+<meta name="description" content="Whether Memo is working right now, and anything that has gone wrong.">
 <meta name="theme-color" content="#7FD8F0">
 <link rel="icon" type="image/png" href="Images/icon.png">
 <link rel="apple-touch-icon" href="Images/icon.png">
@@ -27,11 +28,18 @@
   </div>
 </header>
 
-<main id="main" class="section sky lost">
-  <div class="wrap">
-    <h1>Status</h1>
-    <p class="lead">Coming soon</p>
-  </div>
+<main id="main" class="wrap">
+<div class="paper" id="status-root">
+  <h1 data-title>Status</h1>
+  <p data-updated>Turn on JavaScript to see the status.</p>
+  <div data-parts></div>
+  <h2>Problems</h2>
+  <div data-incidents><p>Nothing to show yet.</p></div>
+  <h2>Something wrong that isn't listed?</h2>
+  <p>Memo also needs Discord to be working. If nothing loads, check <a href="https://discordstatus.com/">Discord's own status page</a> first.</p>
+  <p data-support-off>Our support server opens before launch, and its link will be here.</p>
+  <p data-support-on hidden>Ask us in the <a data-support href="index.html">Memo support server</a>.</p>
+</div>
 </main>
 
 <footer class="foot">

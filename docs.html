@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Documentation: Memo</title>
+<meta name="description" content="How to use Memo: every command, the times you can type, and fixes for common problems.">
 <meta name="theme-color" content="#7FD8F0">
 <link rel="icon" type="image/png" href="Images/icon.png">
 <link rel="apple-touch-icon" href="Images/icon.png">
@@ -27,11 +28,172 @@
   </div>
 </header>
 
-<main id="main" class="section sky lost">
-  <div class="wrap">
+<main id="main" class="wrap">
+<div class="paper docs">
+  <div class="intro">
     <h1>Documentation</h1>
-    <p class="lead">Coming soon</p>
+    <p>Welcome! This is everything you need to know about Memo, from your first reminder to a brief every morning.</p>
   </div>
+  <nav class="contents" aria-labelledby="contents">
+    <h2 id="contents">Contents</h2>
+    <ul>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#every-command">Every command</a></li>
+      <li><a href="#reminders">Reminders</a></li>
+      <li><a href="#times-you-can-type">Times you can type</a></li>
+      <li><a href="#to-do-lists">To-do lists</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#right-click-a-message">Right-click a message</a></li>
+      <li><a href="#briefs">Briefs</a></li>
+      <li><a href="#settings-and-your-data">Settings and your data</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#something-not-working">Something not working</a></li>
+    </ul>
+  </nav>
+  <div class="text">
+<section>
+<h2 id="getting-started">Getting started</h2>
+<p>Memo hasn't launched yet, so you can't add it today. When it does, this is all it takes:</p>
+<ol class="steps">
+  <li>Press <b>Add Memo</b> on this website and choose to add it to your own account.</li>
+  <li>Try <code>/remind</code>. Put <code>1min</code> in the first box and anything you like in the second.</li>
+  <li>Wait for the DM. If it arrives, everything works.</li>
+  <li>Open <code>/settings</code> and set your time zone, so times like <code>5pm</code> mean your 5 PM.</li>
+</ol>
+<p>Didn't get the DM? See <a href="#something-not-working">Something not working</a>.</p>
+</section>
+
+<section>
+<h2 id="every-command">Every command</h2>
+<dl class="facts two wide">
+  <div><dt><code>/remind</code></dt><dd>Set a reminder. <code>/reminder add</code> does the same thing.</dd></div>
+  <div><dt><code>/reminders</code></dt><dd>See, edit or delete your reminders. Also <code>/reminder list</code> and <code>/reminder view</code>.</dd></div>
+  <div><dt><code>/todo add</code></dt><dd>Add a task, with a due date and a list if you want them.</dd></div>
+  <div><dt><code>/todo list</code></dt><dd>See, edit, tick off or delete your tasks. Also <code>/todo view</code>.</dd></div>
+  <div><dt><code>/note add</code></dt><dd>Save a note.</dd></div>
+  <div><dt><code>/note find</code></dt><dd>Find a note by its name, or by what it says.</dd></div>
+  <div><dt><code>/notes</code></dt><dd>See all your notes. Also <code>/note list</code> and <code>/note view</code>.</dd></div>
+  <div><dt><code>/brief</code></dt><dd>Set up your daily and weekly briefs.</dd></div>
+  <div><dt><code>/settings</code></dt><dd>Change your time zone and clock.</dd></div>
+  <div><dt><code>/data</code></dt><dd>Download or delete everything Memo has saved about you.</dd></div>
+</dl>
+<p>Commands work in servers, group chats and DMs. Outside your DMs with Memo, only you can see the replies.</p>
+</section>
+
+<section>
+<h2 id="reminders">Reminders</h2>
+<p>Use <code>/remind</code>, say when, and say what. Memo sends you a DM when it's time.</p>
+<h3>In the DM</h3>
+<ul>
+  <li><b>Done</b> finishes it.</li>
+  <li><b>Snooze 10m</b>, <b>Snooze 1h</b> and <b>Tomorrow</b> send it again later. Tomorrow means the same time the next day.</li>
+  <li><b>Other time</b> lets you type any time, like <code>45min</code> or <code>8pm</code>.</li>
+</ul>
+<h3>Repeating reminders</h3>
+<p>Pick an option in the <b>repeat</b> box: every day, Monday to Friday, every week or every month. You can also just type it, like <code>every monday 7:30am</code>.</p>
+<p>Pressing Done only finishes that one. The next one still comes until you delete the reminder.</p>
+<h3>Changing your mind</h3>
+<p>Press <b>Undo</b> right after you set one, or open <code>/reminders</code> to edit or delete it later.</p>
+</section>
+
+<section>
+<h2 id="times-you-can-type">Times you can type</h2>
+<dl class="facts two wide">
+  <div><dt>From now</dt><dd><code>30sec</code> <code>10min</code> <code>2hr 30min</code> <code>3 days</code> <code>1 week</code> <code>1mon</code></dd></div>
+  <div><dt>A time</dt><dd><code>5pm</code> <code>17:30</code> <code>noon</code></dd></div>
+  <div><dt>A day</dt><dd><code>tomorrow 5pm</code> <code>friday 9am</code> <code>24 dec 6pm</code></dd></div>
+  <div><dt>Repeating</dt><dd><code>every day 8am</code> <code>every weekday 7am</code> <code>every monday 7:30am</code></dd></div>
+</dl>
+<ul>
+  <li><code>m</code> is minutes and <code>mon</code> is months.</li>
+  <li>A reminder with a day but no time is sent at 9 AM.</li>
+  <li>For dates like <code>3/4</code>, Memo asks you to write the month as a word, because it can't tell which number is the day.</li>
+  <li>Reminders and due dates can be up to 5 years ahead.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="to-do-lists">To-do lists</h2>
+<p>Add a task with <code>/todo add</code>, then open <code>/todo list</code> to tick it off.</p>
+<ul>
+  <li><b>Due dates:</b> tasks with a date are sorted into Overdue, Due today and Coming up.</li>
+  <li><b>Several at once:</b> press Add tasks and write one on each line.</li>
+  <li><b>Edit or delete:</b> pick the task from the menu under your list.</li>
+  <li><b>Separate lists:</b> type a name in the <b>list</b> box, like School, and Memo makes it. Switch between lists with the second menu.</li>
+  <li><b>Finished tasks</b> stay where they are for 12 hours, move to the bottom, and are deleted after 30 days. Clear done removes them straight away.</li>
+</ul>
+<p>Deleting a list keeps its tasks.</p>
+</section>
+
+<section>
+<h2 id="notes">Notes</h2>
+<p>Save one with <code>/note add</code>. For a note with more than one line, open <code>/notes</code> and press New note.</p>
+<ul>
+  <li><b>Find:</b> <code>/note find</code> looks at names first, then inside the notes.</li>
+  <li><b>Pin:</b> pinned notes stay at the top.</li>
+  <li><b>Colors:</b> pink, yellow or white.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="right-click-a-message">Right-click a message</h2>
+<p>Right-click any message, or hold it down on a phone, and open <b>Apps</b>. Pick one of these:</p>
+<ul>
+  <li><b>Remind me</b> sends the message back to you at the time you choose.</li>
+  <li><b>Add to to-do</b> turns it into a task.</li>
+  <li><b>Save as note</b> keeps it for later.</li>
+</ul>
+<p>Memo saves who wrote it, and gives you a button that goes back to the message. This is the only way Memo sees a message. It can't read your chats.</p>
+</section>
+
+<section>
+<h2 id="briefs">Briefs</h2>
+<p>A brief is one DM with everything you need to know. Turn them on in <code>/brief</code>. Both start off.</p>
+<ul>
+  <li><b>Daily brief:</b> what's overdue, what's due today and today's reminders. You can tick tasks off inside it.</li>
+  <li><b>Weekly brief:</b> how many tasks you finished, what's still overdue, and the week ahead.</li>
+</ul>
+<p>Pick the time and days yourself. If there is nothing to say, Memo skips it. Press <b>Send one now</b> to see what one looks like.</p>
+</section>
+
+<section>
+<h2 id="settings-and-your-data">Settings and your data</h2>
+<p><code>/settings</code> changes your time zone and lets you pick a 12 hour or 24 hour clock.</p>
+<p><code>/data</code> shows what Memo has saved about you. <b>Download</b> gives you all of it in one file. <b>Delete everything</b> asks once, then removes it for good.</p>
+<p>Deleted a single reminder, task or note by mistake? You have 10 minutes to press Undo. That doesn't work for Delete everything.</p>
+<p>Read the <a href="privacy.html">Privacy Policy</a> to see exactly what is saved and for how long.</p>
+</section>
+
+<section>
+<h2 id="limits">Limits</h2>
+<dl class="facts two wide">
+  <div><dt>Reminders</dt><dd>50, and 10 of them can repeat</dd></div>
+  <div><dt>Tasks to do</dt><dd>200</dd></div>
+  <div><dt>To-do lists</dt><dd>5</dd></div>
+  <div><dt>Notes</dt><dd>100, with 5 pinned</dd></div>
+  <div><dt>Length</dt><dd>200 characters for a reminder or task, 1,000 for a note</dd></div>
+</dl>
+<p>These may change before launch.</p>
+</section>
+
+<section>
+<h2 id="something-not-working">Something not working</h2>
+<h3>The commands don't show up</h3>
+<p>Press Ctrl+R to reload Discord, or close and reopen the app on your phone. If they are still missing, open User Settings, then Authorized Apps, and check that Memo is there.</p>
+<h3>My reminder didn't arrive</h3>
+<p>Check that your Discord privacy settings allow DMs from Memo. A reminder that couldn't be sent isn't lost: it's marked as missed in <code>/reminders</code>. If Memo was offline, the reminder arrives late instead.</p>
+<h3>It came at the wrong time</h3>
+<p>Open <code>/settings</code> and check your time zone.</p>
+<h3>Memo can't read my time</h3>
+<p>Look at <a href="#times-you-can-type">Times you can type</a>, then press Try again. Memo keeps what you wrote.</p>
+<h3>Discord says the app didn't respond</h3>
+<p>Memo may be offline. Look at the <a href="status.html">status page</a>, then try again in a minute.</p>
+<h3>Still stuck?</h3>
+<p data-support-off>Our support server opens before launch, and its link will be here.</p>
+<p data-support-on hidden>Ask us in the <a data-support href="index.html">Memo support server</a>.</p>
+</section>
+  </div>
+</div>
 </main>
 
 <footer class="foot">
