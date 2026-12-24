@@ -275,6 +275,57 @@ if (board) {
     });
 }
 
+const team = document.querySelector("#staff-root");
+
+if (team) {
+  const PAPERS = { yellow: "", pink: " is-pink", sky: " is-sky", white: " is-white" };
+  const make = (tag, text, name) => {
+    const part = document.createElement(tag);
+    if (name) part.className = name;
+    part.textContent = text || "";
+    return part;
+  };
+  const face = (member) => {
+    const letter = make("span", [...member.name.trim()][0].toUpperCase(), "badge");
+    letter.setAttribute("aria-hidden", "true");
+    if (!/^[\w-][\w.-]*\.(png|jpe?g|webp|gif)$/i.test(member.picture || "")) return letter;
+    const picture = make("img", "", "badge");
+    picture.alt = "";
+    picture.width = 72;
+    picture.height = 72;
+    picture.addEventListener("error", () => picture.replaceWith(letter));
+    picture.src = "Images/" + member.picture;
+    return picture;
+  };
+  fetch("Data/staff.json", { cache: "no-cache" })
+    .then((reply) => {
+      if (!reply.ok) throw new Error(String(reply.status));
+      return reply.json();
+    })
+    .then((groups) => {
+      const parts = [];
+      for (const group of Array.isArray(groups) ? groups : []) {
+        const members = (group && Array.isArray(group.members) ? group.members : []).filter((one) => one && typeof one.name === "string" && one.name.trim());
+        if (!members.length) continue;
+        const list = make("ul", "", "crew");
+        list.append(...members.map((member) => {
+          const card = make("li", "", "note member" + (PAPERS[member.color] || ""));
+          const words = document.createElement("div");
+          words.append(make(group.title ? "h3" : "h2", member.name));
+          if (member.role) words.append(make("p", member.role, "role"));
+          if (member.username) words.append(make("p", "@" + String(member.username).replace(/^@/, ""), "handle"));
+          card.append(face(member), words);
+          if (member.about) card.append(make("p", member.about, "about"));
+          return card;
+        }));
+        if (group.title) parts.push(make("h2", group.title));
+        parts.push(list);
+      }
+      team.replaceChildren(...(parts.length ? parts : [make("p", "The team will be listed here soon.")]));
+    })
+    .catch(() => team.replaceChildren(make("p", "The team could not be loaded right now. Try again in a minute.")));
+}
+
 const brief = document.querySelector("[data-brief]");
 
 if (brief) {
