@@ -825,19 +825,22 @@ a.button.line:hover {
 .row button.key {
   min-width: 72px;
   min-height: 36px;
+}
+
+button.key {
   cursor: pointer;
   transition: background-color 0.16s, transform 0.16s;
 }
 
-.row button.key:hover {
+button.key:hover {
   background: #4A4B53;
 }
 
-.row button.key.go:hover {
+button.key.go:hover {
   background: #00964A;
 }
 
-.row button.key:active {
+button.key:active {
   transform: scale(0.95);
 }
 
@@ -1225,6 +1228,8 @@ a.button.line:hover {
 }
 
 .docs code,
+.guide code,
+.card code,
 .log code {
   padding: 1px 6px;
   background: #fff;
@@ -1232,7 +1237,8 @@ a.button.line:hover {
   font: 700 .95em var(--text);
 }
 
-.docs code {
+.docs code,
+.guide code {
   background: var(--sky-pale);
 }
 
@@ -1269,7 +1275,8 @@ a.button.line:hover {
   line-height: 1.35;
 }
 
-.docs .text h2 + h3 {
+.docs .text h2 + h3,
+.guide h2 + h3 {
   margin-top: 20px;
 }
 
@@ -1511,6 +1518,395 @@ a.button.line:hover {
   background: var(--white);
   font: 400 42px/1 var(--hand);
   object-fit: cover;
+}
+
+.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chat,
+.mini {
+  overflow-wrap: anywhere;
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tip,
+.again {
+  margin-left: auto;
+}
+
+.tip {
+  color: #A2A4AB;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.again {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid #55565F;
+  border-radius: 8px;
+  background: transparent;
+  color: #FFFFFF;
+  font: 500 13px/1 var(--discord);
+  cursor: pointer;
+}
+
+.again:hover {
+  background: #35363C;
+}
+
+.chat-body > .again {
+  justify-self: start;
+  margin-left: 54px;
+}
+
+.key.blue {
+  background: #5865F2;
+}
+
+.key.red {
+  background: #C72C38;
+}
+
+button.key.blue:hover {
+  background: #4752C4;
+}
+
+button.key.red:hover {
+  background: #A62430;
+}
+
+.ahead,
+.jump {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+}
+
+.ahead {
+  min-height: 40px;
+  color: var(--yellow);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+button.jump {
+  display: block;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.ahead:hover,
+button.jump:hover {
+  color: #FFFFFF;
+}
+
+.aside {
+  margin-top: 10px;
+  color: #B5B7BD;
+  font-size: 14px;
+}
+
+.chat-body > .aside {
+  margin: 0 0 0 54px;
+}
+
+.embed.is-done {
+  border-left-color: #57F287;
+}
+
+.embed.is-grey {
+  border-left-color: #99AAB5;
+}
+
+.embed.is-white {
+  border-left-color: var(--white);
+}
+
+.chat s,
+.mini s {
+  color: #A2A4AB;
+}
+
+.embed .words {
+  margin-top: 6px;
+  white-space: pre-line;
+}
+
+.dim .box,
+.entry .box {
+  display: inline-block;
+  margin: -3px 5px -5px -2px;
+  scale: 0.78;
+}
+
+.pair {
+  display: grid;
+  gap: 6px;
+}
+
+.row .label {
+  min-width: 0;
+}
+
+.kindred {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #3A3A42;
+}
+
+.kindred strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.pick {
+  position: relative;
+}
+
+.pick::after {
+  margin-left: auto;
+}
+
+.pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 34px 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pick option {
+  background: #28282E;
+  color: #FFFFFF;
+}
+
+.pick:hover {
+  border-color: #6A6B75;
+}
+
+.ask {
+  display: grid;
+  gap: 14px;
+  align-self: center;
+  width: min(420px, 100%);
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #3A3A42;
+  border-radius: 10px;
+  background: #242429;
+  color-scheme: dark;
+}
+
+.ask > b {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ask label {
+  display: grid;
+  gap: 6px;
+  color: #DFE0E2;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ask small {
+  color: #A2A4AB;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ask input,
+.ask select,
+.ask textarea,
+.mini > input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #55565F;
+  border-radius: 8px;
+  background: #1A1A1E;
+  color: #FFFFFF;
+  font: 400 16px/1.4 var(--discord);
+}
+
+.ask textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.ask .keys {
+  margin-top: 0;
+}
+
+.mini .ask {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.mini > input {
+  min-height: 36px;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  color-scheme: dark;
+}
+
+.mini :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.ticks.live {
+  margin-top: 4px;
+}
+
+.ticks.live li {
+  margin: 0;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tick:hover .box {
+  border-color: #FFFFFF;
+}
+
+.done .tick:hover .box {
+  border-color: var(--yellow);
+}
+
+.menus li.live {
+  padding: 0;
+}
+
+.menus button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menus button:hover {
+  background: #35363C;
+}
+
+.menus button[aria-pressed="true"] {
+  background: #45464F;
+  color: #FFFFFF;
+}
+
+.pop {
+  animation: pop 0.24s ease-out;
+}
+
+.flash {
+  animation: flash 1.6s ease-out;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes flash {
+  0%,
+  45% {
+    background: #6B5E20;
+  }
+}
+
+.paper.wide {
+  max-width: 960px;
+}
+
+.guide .grid code {
+  white-space: normal;
+}
+
+.guide .grid {
+  table-layout: fixed;
+}
+
+.guide .grid thead th:first-child {
+  width: 30%;
+}
+
+.guide .cols-3 thead th:nth-child(2) {
+  width: 38%;
+}
+
+.guide .after {
+  margin-top: 40px;
+}
+
+.guide .actions {
+  margin-top: 24px;
+}
+
+.visit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.card {
+  overflow-wrap: anywhere;
+}
+
+.card > div {
+  min-width: 0;
 }
 
 .paper .notice {
@@ -1913,6 +2309,19 @@ a.button.line:hover {
     flex-direction: column;
     gap: 12px;
     padding: 18px 20px 20px;
+  }
+
+  button.key,
+  .again {
+    min-height: 40px;
+  }
+
+  .tick {
+    min-height: 36px;
+  }
+
+  .menus button {
+    min-height: 40px;
   }
 
   .facts div,
