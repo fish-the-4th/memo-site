@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Development",
+    "members": [
+      {
+        "name": "Fish The 4th",
+        "username": "fish98547",
+        "role": "Founder & Developer",
+        "about": "",
+        "picture": "",
+        "color": "yellow"
+      }
+    ]
+  },
+  {
+    "title": "Administration",
+    "members": []
+  },
+  {
+    "title": "Moderation Team",
+    "members": []
+  },
+  {
+    "title": "Support Staff",
+    "members": []
+  }
+]
