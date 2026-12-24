@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Setup: Memo</title>
+<meta name="description" content="How to add Memo to a Discord account, how to remove it, and tips for everyday use.">
 <meta name="theme-color" content="#7FD8F0">
 <link rel="icon" type="image/png" href="Images/icon.png">
 <link rel="apple-touch-icon" href="Images/icon.png">
@@ -27,11 +28,91 @@
   </div>
 </header>
 
-<main id="main" class="section sky lost">
-  <div class="wrap">
-    <h1>Setup</h1>
-    <p class="lead">Coming soon</p>
+<main id="main" class="wrap">
+<div class="paper guide">
+  <h1>Setup Guide</h1>
+  <p>How to add Memo to a Discord account, how to remove it, and tips for everyday use.</p>
+  <p class="dates"><b>Last updated:</b> December 24, 2026</p>
+
+  <h2 id="adding-memo">1. Adding Memo</h2>
+  <div class="note notice">
+    <p><b>Notice:</b> Memo has not been released to the public yet. The button below becomes active on release.</p>
   </div>
+  <div class="actions">
+    <span class="button" data-add>Coming soon</span>
+  </div>
+
+  <h3>1.1 Adding Memo to an Account</h3>
+  <p>Memo is added to an account, not to a server, so no server permissions are required.</p>
+  <ol class="steps">
+    <li>Select <b>Add Memo</b> on this page. Discord opens and asks for approval.</li>
+    <li>Sign in if asked, and check that the correct account is shown.</li>
+    <li>Select <b>Authorize</b>.</li>
+    <li>Open any chat in Discord, type <code>/remind</code> and choose the command from Memo.</li>
+  </ol>
+
+  <h3>1.2 First Steps</h3>
+  <ol class="steps">
+    <li>Run <code>/settings</code> and select <b>Set time zone</b>, so that times such as <code>5pm</code> are read correctly.</li>
+    <li>Run <code>/remind</code> with <code>when</code> set to <code>1min</code> to confirm that direct messages arrive.</li>
+    <li>Run <code>/brief</code> to turn on a daily or weekly brief. This step is optional.</li>
+  </ol>
+
+  <h2 id="removing-memo">2. Removing Memo</h2>
+  <div class="note notice">
+    <p><b>Notice:</b> Removing Memo does not delete stored data. Complete the first step below to delete it.</p>
+  </div>
+
+  <h3>2.1 Removing Memo from an Account</h3>
+  <ol class="steps">
+    <li>To delete stored data, run <code>/data</code>, select <b>Delete everything</b> and confirm. Select <b>Download</b> first to keep a copy.</li>
+    <li>Open <b>User Settings</b> in Discord. On a mobile device, select your profile picture, then the gear icon.</li>
+    <li>Select <b>Authorized Apps</b>.</li>
+    <li>Find Memo in the list and select <b>Deauthorize</b>.</li>
+  </ol>
+
+  <h3>2.2 After Removal</h3>
+  <p>Memo's commands are no longer available to the account. Discord may also stop Memo from sending direct messages, so scheduled reminders and briefs may not arrive.</p>
+  <p>Memo can be added again at any time. Data that was not deleted is still there.</p>
+
+  <h2 id="recommended-practices">3. Recommended Practices</h2>
+  <h3>3.1 Reminders</h3>
+  <ul>
+    <li><b>Keep direct messages open.</b> Every reminder is a direct message, so allow messages from Memo and leave Discord notifications turned on.</li>
+    <li><b>Include a time.</b> A reminder set for <code>friday</code> is delivered at 9:00 AM. Use <code>friday 3pm</code> to choose the time.</li>
+    <li><b>Repeat regular reminders.</b> Enter <code>every monday 7:30am</code> once. <b>Done</b> completes a single reminder, and the next one is still delivered.</li>
+  </ul>
+
+  <h3>3.2 Tasks and Notes</h3>
+  <ul>
+    <li><b>Separate tasks into lists.</b> Lists such as School and Home keep unrelated tasks apart.</li>
+    <li><b>Add tasks in bulk.</b> Select <b>Add tasks</b> under a list and enter one task per line.</li>
+    <li><b>Pin important notes.</b> Up to 5 notes can stay at the top.</li>
+    <li><b>Search by content.</b> If the name of a note is forgotten, use <code>/note find</code> with a word from the note itself.</li>
+  </ul>
+
+  <h3>3.3 Everyday Use</h3>
+  <ul>
+    <li><b>Save messages before they are buried.</b> Right-click a message, or press and hold it on a mobile device, then open <b>Apps</b>.</li>
+    <li><b>Start the day with a brief.</b> The daily brief lists overdue tasks, tasks due today and reminders in one message.</li>
+    <li><b>Undo mistakes quickly.</b> A deleted reminder, task or note can be restored for 10 minutes.</li>
+  </ul>
+
+  <h3>3.4 Privacy</h3>
+  <ul>
+    <li><b>Do not store secrets.</b> Memo is not designed for passwords, card numbers or similar information.</li>
+    <li><b>Use Memo in any chat.</b> Outside direct messages with Memo, only you can see its responses.</li>
+    <li><b>Keep a copy.</b> Run <code>/data</code> and select <b>Download</b> to save everything in one file.</li>
+  </ul>
+
+  <h2 id="further-help">4. Further Help</h2>
+  <ul>
+    <li>The <a href="docs.html">documentation</a> explains every feature in detail.</li>
+    <li>The <a href="commands.html">command list</a> shows every command with examples.</li>
+    <li><a href="docs.html#troubleshooting">Troubleshooting</a> covers common problems.</li>
+    <li data-support-on hidden>The <a data-support href="index.html">Memo support server</a> is open for questions.</li>
+  </ul>
+</div>
 </main>
 
 <footer class="foot">

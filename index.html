@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="Images/icon.png">
 <link rel="stylesheet" href="Styles/site.css">
 <script src="Scripts/site.js" defer></script>
+<script src="Scripts/demo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -52,7 +53,7 @@
         <button class="peel" type="button" aria-label="O is for Organized"><span class="word">Organized</span><span class="note"><span>o</span></span></button>
       </div>
       <p class="tagline">Big days, made small.</p>
-      <div class="chat" role="img" aria-label="A direct message from Memo: Pack football kit, with buttons for Done, Snooze 10m, Snooze 1h and Tomorrow">
+      <div class="chat" data-demo="hero" role="img" aria-label="A direct message from Memo: Pack football kit, with buttons for Done, Snooze 10m, Snooze 1h and Tomorrow">
         <div class="chat-body">
           <div class="msg">
             <img src="Images/icon.png" alt="" width="40" height="40">
@@ -83,7 +84,7 @@
           <h3>Reminders</h3>
           <p>Type &ldquo;tomorrow 5pm&rdquo; and you're done. Make it repeat, snooze it, or mark it done right from the DM.</p>
         </div>
-        <div class="mini" role="img" aria-label="Memo confirming a reminder for tomorrow at 5 PM">
+        <div class="mini" data-demo="mini-reminder" role="img" aria-label="Memo confirming a reminder for tomorrow at 5 PM">
           <b>Reminder set</b>
           Hand in the art form<br>
           <span class="dim">Tomorrow at 5:00 PM</span>
@@ -95,7 +96,7 @@
           <h3>To-do lists</h3>
           <p>Stop keeping it all in your head. Add due dates, sort tasks into lists and tick them off with a button.</p>
         </div>
-        <div class="mini" role="img" aria-label="A to-do list called School with one task ticked off and two left">
+        <div class="mini" data-demo="mini-todo" role="img" aria-label="A to-do list called School with one task ticked off and two left">
           <b>School</b>
           <ul class="ticks">
             <li class="done"><span class="box"></span><span class="label">Print the poster</span></li>
@@ -109,7 +110,7 @@
           <h3>Notes</h3>
           <p>Save a thought or a message before it gets buried in chat. Pin it, or search for it later.</p>
         </div>
-        <div class="mini" role="img" aria-label="A note search for gift that finds a pinned note called Gift ideas">
+        <div class="mini" data-demo="mini-note" role="img" aria-label="A note search for gift that finds a pinned note called Gift ideas">
           <span class="dim">1 note found for &ldquo;gift&rdquo;</span>
           <b>Gift ideas</b>
           Blue scarf, the big jigsaw, a plant for the kitchen<br>
@@ -121,7 +122,7 @@
           <h3>Daily brief</h3>
           <p>Wake up already knowing what's due today, at the time you choose.</p>
         </div>
-        <div class="mini" role="img" aria-label="Daily brief settings: weekdays at 7:15 AM, empty days skipped">
+        <div class="mini" data-demo="mini-brief" role="img" aria-label="Daily brief settings: weekdays at 7:15 AM, empty days skipped">
           <b>Daily brief is on</b>
           Monday to Friday at 7:15 AM<br>
           <span class="dim">Skips empty days</span>
@@ -138,7 +139,7 @@
       <h2>Turn any message into a reminder</h2>
       <p class="lead">Someone sent a date in chat and you don't want to forget it? Save it with Memo and Memo will DM you at the time you pick, with a link right back to it.</p>
     </div>
-    <div class="flow">
+    <div class="flow" data-demo="message">
       <div class="chat" role="img" aria-label="A server chat where Blake says the tournament is at 8:30 PM. The right-click menu is open on the message, with Apps and then Remind me selected">
         <div class="chat-top"><span class="hash">#</span>group-project</div>
         <div class="chat-body">
@@ -224,7 +225,7 @@
       <h2>Use Memo in servers, DMs and group chats</h2>
       <p class="lead">Memo goes where you go, you add it to your own account so there's no begging a server admin to install it. And its replies and chats are private to you.</p>
     </div>
-    <div class="places">
+    <div class="places" data-demo="places">
       <div class="chat" role="img" aria-label="Memo showing a to-do list in a server channel, marked only you can see this">
         <div class="chat-top"><span class="hash">#</span>general</div>
         <div class="chat-body">

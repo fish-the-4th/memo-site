@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="Images/icon.png">
 <link rel="stylesheet" href="Styles/site.css">
 <script src="Scripts/site.js" defer></script>
+<script src="Scripts/demo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -33,6 +34,7 @@
   <div class="wrap">
     <h1>Everything Memo can do</h1>
     <p class="lead">Reminders, to-do lists, notes and briefs, all inside Discord. It's free, and you add it to your own account, not to a server.</p>
+    <p class="lead" data-try hidden>The pictures below work. Press the buttons to see what Memo does.</p>
   </div>
 </section>
 
@@ -48,14 +50,14 @@
         <li>See, edit or delete them all with <b>/reminders</b>.</li>
       </ul>
     </div>
-    <div class="chat brief" role="img" aria-label="A reminder being set for every Monday at 7:30 AM, then the reminder arriving with buttons for Done, Snooze 10m, Snooze 1h, Tomorrow and Other time">
+    <div class="chat brief" data-demo="reminders" role="img" aria-label="A reminder being set for every Monday at 7:30 AM, then the reminder arriving with buttons for Done, Snooze 10m, Snooze 1h, Tomorrow and Other time">
         <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
         <div class="chat-body">
           <div class="msg">
             <img src="Images/icon.png" alt="" width="40" height="40">
             <div>
               <div class="who">Memo <span class="tag">APP</span> <small>Sunday at 6:04 PM</small></div>
-              <div class="embed"><span class="dim">Reminder set</span><b>Pack football kit</b><span class="dim">Every Monday at 7:30 AM</span></div>
+              <div class="embed"><div class="dim">&#9200; Reminder set</div><b>Pack football kit</b>Monday at 7:30 AM<div class="dim">&#128257; Every Monday at 7:30 AM</div></div>
               <div class="keys"><span class="key">Edit</span><span class="key">Undo</span><span class="key">All reminders</span></div>
             </div>
           </div>
@@ -84,7 +86,7 @@
         <li>Start with <b>/todo add</b>, then see them all with <b>/todo list</b>.</li>
       </ul>
     </div>
-    <div class="chat brief" role="img" aria-label="A to-do list with one task due today, one coming up and one finished">
+    <div class="chat brief" data-demo="todo" role="img" aria-label="A to-do list with one task due today, one coming up and one finished">
         <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
         <div class="chat-body">
           <div class="msg">
@@ -95,14 +97,14 @@
                 <div class="group">Due today</div>
                 <div class="row"><span class="box"></span><span class="label">Revise chapter 4<small>By 8:00 PM</small></span><span class="key go">Done</span></div>
                 <div class="group">Coming up</div>
-                <div class="row"><span class="box"></span><span class="label">Email the club form<small>Friday</small></span><span class="key go">Done</span></div>
+                <div class="row"><span class="box"></span><span class="label">Email the club form<small>Due Friday</small></span><span class="key go">Done</span></div>
                 <div class="group">Done</div>
                 <div class="row done"><span class="box"></span><span class="label">Print the poster</span><span class="key">Undo</span></div>
                 <p class="count">1 of 3 tasks done</p>
                 <div class="pick">Edit or delete a task</div>
                 <div class="pick">School</div>
               </div>
-              <div class="keys"><span class="key">Add tasks</span><span class="key">Clear done</span></div>
+              <div class="keys"><span class="key blue">Add tasks</span><span class="key">Clear done</span></div>
             </div>
           </div>
         </div>
@@ -122,20 +124,20 @@
         <li>Write one with <b>/note add</b>, and see them all with <b>/notes</b>.</li>
       </ul>
     </div>
-    <div class="chat brief" role="img" aria-label="A list of three notes, with a menu to open one and a button to write a new note">
+    <div class="chat brief" data-demo="notes" role="img" aria-label="A list of three notes, with a menu to open one and a button to write a new note">
         <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
         <div class="chat-body">
           <div class="msg">
             <img src="Images/icon.png" alt="" width="40" height="40">
             <div>
               <div class="who">Memo <span class="tag">APP</span> <small>Today at 5:15 PM</small></div>
-              <div class="embed is-pink"><b>Your notes</b><span class="dim">3 of 100</span>
+              <div class="embed is-pink"><b>&#128221; Your notes</b><span class="dim">3 of 100</span>
                 <div class="entry">&#128204; Gift ideas<small>Blue scarf, the big jigsaw, a plant for the kitchen</small></div>
                 <div class="entry">&#128155; Locker code<small>Ask at the front desk if it sticks</small></div>
                 <div class="entry">&#129293; Film list<small>The one with the lighthouse, then the space one</small></div>
                 <div class="pick">Open a note</div>
               </div>
-              <div class="keys"><span class="key">New note</span></div>
+              <div class="keys"><span class="key blue">New note</span></div>
             </div>
           </div>
         </div>
@@ -155,19 +157,32 @@
         <li>Both are off until you turn them on in <b>/brief</b>.</li>
       </ul>
     </div>
-    <div class="chat brief" role="img" aria-label="A weekly brief showing six tasks finished, one still overdue and the week ahead">
+    <div class="chat brief" data-demo="briefs" role="img" aria-label="The brief settings, with buttons to turn each brief on or off, change its time or send one now, then a weekly brief showing six tasks finished, one still overdue and the week ahead">
         <div class="chat-top"><img src="Images/icon.png" alt="" width="24" height="24">Memo</div>
         <div class="chat-body">
           <div class="msg">
             <img src="Images/icon.png" alt="" width="40" height="40">
             <div>
+              <div class="who">Memo <span class="tag">APP</span> <small>Sunday at 5:41 PM</small></div>
+              <div class="embed"><b>&#9728;&#65039; Your briefs</b>
+                <div class="kindred"><div><strong>Daily brief</strong>: off</div><div class="dim">Monday to Friday at 7:15 AM</div>
+                  <div class="keys"><span class="key go">Turn on</span><span class="key">Change time</span><span class="key">Send one now</span></div></div>
+                <div class="kindred"><div><strong>Weekly brief</strong>: on</div><div class="dim">Sunday at 6:00 PM</div>
+                  <div class="keys"><span class="key">Turn off</span><span class="key">Change time</span><span class="key">Send one now</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="msg">
+            <img src="Images/icon.png" alt="" width="40" height="40">
+            <div>
               <div class="who">Memo <span class="tag">APP</span> <small>Sunday at 6:00 PM</small></div>
-              <div class="embed"><b>Your week, Fish</b>You finished 6 tasks this week
+              <div class="embed"><b>Your week, Fish</b>&#9989; You finished 6 tasks this week
                 <div class="group">Still overdue</div>
-                <div class="entry">Return library book<small>Due Friday 1 January</small></div>
+                <div class="entry"><span><span class="box"></span></span>Return library book<small>Due yesterday</small></div>
                 <div class="group">The week ahead</div>
-                <div class="entry">Tomorrow<small>Hand in science project</small></div>
-                <div class="entry">Thursday 7 January<small>Football practice, 4:30 PM</small></div>
+                <div class="entry">Today<small><span><span class="box"></span></span>Buy a birthday card</small><small>&#9200; Call Grandma  &bull;  7:00 PM</small></div>
+                <div class="entry">Tomorrow<small><span><span class="box"></span></span>Hand in science project</small></div>
+                <div class="entry">Thursday<small>&#9200; Football practice  &bull;  4:30 PM</small></div>
               </div>
             </div>
           </div>
