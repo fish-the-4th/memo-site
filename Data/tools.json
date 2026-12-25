@@ -1,1 +1,66 @@
-[]
+[
+  {
+    "title": "Tools",
+    "tools": [
+      {
+        "name": "Wispbyte",
+        "link": "https://wispbyte.com/",
+        "what": "Hosting service, popularly used to host Discord bots or Minecraft servers.",
+        "why": "Memo runs on this service for hosting the bot at all times."
+      },
+      {
+        "name": "Github",
+        "link": "https://github.com/",
+        "what": "A platform where developers store, manage, and collaborate on software projects.",
+        "why": "Github runs the cod behind this website, Memo`s website is open-source at https://github.com/fish-the-4th/memo-site"
+      },
+      {
+        "name": "Claude",
+        "link": "https://claude.com/",
+        "what": "A popular AI service meant to help users with everyday tasks.",
+        "why": "Memo has been built on Claude generated code. Claude is mostly a time saver and helps a lot during programming. Though it`s not fully generated, About 35-45% of code is generated."
+      },
+      {
+        "name": "Python",
+        "link": "https://www.python.org/",
+        "what": "Programming language",
+        "why": "It`s the language Memo is written in."
+      }
+    ]
+  },
+  {
+    "title": "Libraries",
+    "tools": [
+      {
+        "name": "Discord.py",
+        "link": "https://github.com/Rapptz/discord.py",
+        "what": "Connects Python to Discord",
+        "why": "Runs the commands, buttons and DMs"
+      },
+      {
+        "name": "cryptography",
+        "link": "https://cryptography.io/en/latest/",
+        "what": "Encryption",
+        "why": "Locks your reminders, tasks and notes"
+      },
+      {
+        "name": "aiohttp",
+        "link": "https://docs.aiohttp.org/en/stable/",
+        "what": "Web requests",
+        "why": "Keeps the connection to Discord fast"
+      },
+      {
+        "name": "tzdata",
+        "link": "https://pypi.org/project/tzdata/",
+        "what": "Timezone List",
+        "why": "Sends briefs at the right local time"
+      },
+      {
+        "name": "SQLite",
+        "link": "https://sqlite.org/",
+        "what": "Database, built into Python",
+        "why": "Stores all long-term information in Memo"
+      }
+    ]
+  }
+]
